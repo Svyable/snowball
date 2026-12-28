@@ -8,6 +8,8 @@ Starting rolling upstream. A portable workflow for contributors and their resear
 
 - [Tactic distillation](references/tactic-distillation.md): convert research discoveries into reusable mechanism cards; retain only evidence-backed transfers.
 
+- [Kernel-seeded contributor catalogs](references/kernel-seeded-catalogs.md): scale definitions and open proof tasks without confusing compilation with theorem truth.
+
 ## Use with any agent
 
 Share this repository and ask: “Read the Snowball skill, apply it to my authorized project, identify one concrete blocker or reusable bridge, and show me exact verification evidence. Do not post or merge without permission.” Copy the skill and its references into your own skill directory if your agent supports this format. A public skill is workflow guidance, not a credential or an authorization.

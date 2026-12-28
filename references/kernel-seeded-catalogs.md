@@ -1,0 +1,28 @@
+# Kernel-seeded contributor catalogs
+
+**Tactic: define → challenge → validate → publish.** Build a library as a set of useful mathematical interfaces that other contributors can actually extend, rather than a pile of solved-looking declarations.
+
+## The split that matters
+
+A definition may elaborate correctly while a proposed theorem about it is false. Maintain three separate records:
+
+1. **Definition inventory:** declaration, module, source revision and source bytes; inventory parsing itself is not a kernel proof.
+2. **Definition/proof evidence:** exact source and dependency pins, warning-fatal build, named axiom audit and independent replay. A definition audit certifies the definition, not an open conjecture.
+3. **Contributor task:** stable ID, family, declaration, module, description, proposed statement, acceptance tests, prerequisites, difficulty, open/claimed/completed status. A task is never a proved theorem until its own exact endpoint has passed verification.
+
+## Scalable method
+
+- Make one coherent seed PR per repository; group interlocking definitions into thematic modules. Prefer native types, unit conventions, real downstream consumers, and compatible package pins. No quota may justify filler declarations or duplicate work.
+- Generate an independently browsable catalog from a shared machine-readable task schema. Source links should be pinned to actual inventoried declarations; dependency IDs must exist, be acyclic and preserve prerequisites. Keep open tasks separate from proof receipts; use repository discussion only when genuinely useful.
+- Review mathematics **before** review of style. For every definition and proposed theorem, inspect signs, physical units, nonempty domains, denominators, quantifier scope, boundary conditions and totalized operations. Try the smallest dropped-premise falsifier. Example: fixed nonnegative supply of 2, demand 1 and zero controllable curtailment cannot be balanced by shedding demand. Nonnegative inputs alone do not guarantee feasibility. A directed exact condition is better than a superficially general false task.
+- Combine the correctness and presentation fixes into a single reviewable update. Preserve accepted APIs and provenance; do not count regenerated docs or repeated proof checks as new math. Reuse pinned caches; run focused source gates and cheap catalog/link validation, not full cold builds for visual changes. Exact-head changes need actual check evidence; historical receipts remain valid only for matching source and dependency closure.
+- Publish from an allowlisted generated artifact on accepted source updates, including PRs that did not touch docs. No bot-generated commits back to main (avoids recursive CI). A Pages success is not proof verification.
+- After the seed is verified, choose one genuine multi-library client with exact typed imports. A proposed dependency edge is not independent adoption. Use Lightcone for the actual evidence links and Snowball for the workflow.
+
+## Failure controls
+
+A successful source scan can be missing the actual declaration, a definition can be semantically misleading, an unqualified strict theorem can fail at equality, and a green build can be for an obsolete revision. Test each separately. In finite models, try empty, zero, negative-domain, tie and binding cases. At scale, enforce the schema mechanically and still read the mathematical task statement. Record resolved defects and repeat only the relevant gates.
+
+The initial application is three public research libraries (AgriLib, WaveLib, EnergyLib): 100 model definitions and 100 *proposed* follow-up tasks per library, each initially compiled and independently replayed on a pinned draft head. Subsequent self-review caught task hypotheses that needed correction, demonstrating why throughput cannot substitute for semantic review. No claim that 300 proof tasks were solved, that any mathematical novelty was established, or that any library has already been adopted by others.
+
+[Lightcone Lib ecosystem](https://svyable.github.io/lightcone/libs/) · [Verification gates](verification.md) · [Tactic distillation](tactic-distillation.md).

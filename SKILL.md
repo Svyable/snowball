@@ -47,6 +47,8 @@ Use [verification and landing gates](references/verification.md). Lean kernel ve
 
 Record source commit and command/run/job links. If the head changes, reset exact-head status and repeat relevant checks. A passed historical run is not a current-head receipt.
 
+For new research libraries or large foundations, use the [kernel-seeded contributor catalog](references/kernel-seeded-catalogs.md): separate declarations, exact proof evidence and open theorem tasks; self-review hypotheses and falsifiers before publication. One cohesive batch per repository, no issue flooding, artifact-only website regeneration.
+
 ## 5. Land as a good citizen
 
 - One coherent change, minimal new imports and no unrelated churn. Use an isolated branch and explicit expected-head lease or ordinary non-force fast-forward; stop when a concurrent edit appears. Follow repository-specific processes.
