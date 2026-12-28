@@ -32,6 +32,7 @@ Write the exact statement with all quantifiers and hypotheses. Try the smallest 
 - **Mirror and shadow:** transport along a proved equivalence, quotient, symmetry, or duality; don't substitute analogy for a theorem.
 - **Pincer:** prove upper and lower certificates; look for equality or an attaining witness.
 - **Middle-out:** solve a bridge shared by multiple subgoals, then verify actual consumers.
+- **Reconfiguration:** encode legal states and moves, separate a smaller projected walk from its lifted state, and prove both directions. Track the exact endpoint action (permutation, orientation, or label change), not merely nontrivial monodromy. Check disconnected components and a loop that moves the wrong objects as falsifiers.
 - **Dependency-guided retrieval:** start from semantically relevant compiled declaration seeds; follow type and proof premises in a bounded graph. Keep missing dependencies visible. Rank candidates, not proofs. Use [the experiment protocol](references/graph-search.md).
 - **Failure memory:** record the exact goal, head, local assumptions, attempted route, outcome and falsifier. Invalidate on relevant head/context change. Never treat a timeout or failed tactic as mathematical impossibility.
 
