@@ -1,0 +1,26 @@
+[
+  {
+    "target": "MathEconLib.Probability.FinDist.abs_expect_sub_le_tv",
+    "goal": "Bound differences of expected payoffs when rewards lie between zero and one and probability distributions differ in total variation."
+  },
+  {
+    "target": "MathEconLib.Probability.FinDist.poisson_variance_eq",
+    "goal": "Stationary Markov reward variance is invariant under changing Poisson potentials."
+  },
+  {
+    "target": "MathEconLib.Probability.FinDist.expect_conditionalOn_uniform",
+    "goal": "Condition a uniform finite distribution on an event; show expected values are averages over that event."
+  },
+  {
+    "target": "MathEconLib.Probability.FinDist.expect_map",
+    "goal": "Expected value under pushing a distribution through a function equals the composed expected value."
+  },
+  {
+    "target": "MathEconLib.Probability.FinDist.expect_of_pmf_eq_one",
+    "goal": "When a distribution puts all mass at one outcome, expectation equals the value at that outcome."
+  },
+  {
+    "target": "MathEconLib.Probability.FinDist.probEvent_mono",
+    "goal": "Enlarging a finite event cannot decrease its probability."
+  }
+]
