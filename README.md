@@ -12,6 +12,8 @@ Starting rolling upstream. A portable workflow for contributors and their resear
 
 ## Use with any agent
 
+[Open-library snowball prompt](OPEN-LIBRARY-SNOWBALL.md): claim a distinct native proof seam, verify it, and turn it into a useful practitioner instrument when possible.
+
 Share this repository and ask: “Read the Snowball skill, apply it to my authorized project, identify one concrete blocker or reusable bridge, and show me exact verification evidence. Do not post or merge without permission.” Copy the skill and its references into your own skill directory if your agent supports this format. A public skill is workflow guidance, not a credential or an authorization.
 
 [Lightcone](https://github.com/Svyable/lightcone) is the evidence-backed research graph; Snowball is the operating procedure for making its verified forward moves. No private user history, tokens or notification settings are included. The proof-search protocol is experimental; no benchmark superiority is claimed.
