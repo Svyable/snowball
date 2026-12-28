@@ -14,6 +14,8 @@ Starting rolling upstream. A portable workflow for contributors and their resear
 
 - [Attaining a peak bound](references/attaining-signs.md) shows how to choose signed endpoints and handle shared inputs.
 
+- [Minimum common reserve](references/common-reserve.md) derives a shared optimum and its sensitivity from a row-level coverage test (EnergyLib E066).
+
 ## Use with any agent
 
 [Open-library snowball prompt](OPEN-LIBRARY-SNOWBALL.md): claim a distinct native proof seam, verify it, and turn it into a useful practitioner instrument when possible.

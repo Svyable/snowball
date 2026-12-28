@@ -1,0 +1,18 @@
+name: Check common reserve example
+on:
+  pull_request:
+    paths: ['references/common-reserve.md', 'examples/common-reserve.py', '.github/workflows/common-reserve.yml']
+  push:
+    branches: [main]
+    paths: ['references/common-reserve.md', 'examples/common-reserve.py', '.github/workflows/common-reserve.yml']
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: python3 examples/common-reserve.py
