@@ -1,2 +1,15 @@
-# snowball
-Starting rolling upstream
+# Snowball
+
+Starting rolling upstream. A portable workflow for contributors and their research agents: **build what cannot be ignored because it is correct, useful, easy to inspect, and wanted.**
+
+- [Snowball skill](SKILL.md): reusable instructions for contributor triage, choosing mathematical attacks, reciprocal review, and upstream landing.
+- [Verification and landing gates](references/verification.md): a portable exact-head receipt and review checklist.
+- [Graph-guided proof-search experiment](references/graph-search.md): bridge compiled Lean dependencies to mathematical tactics, with a matched baseline and leakage controls.
+
+## Use with any agent
+
+Share this repository and ask: “Read the Snowball skill, apply it to my authorized project, identify one concrete blocker or reusable bridge, and show me exact verification evidence. Do not post or merge without permission.” Copy the skill and its references into your own skill directory if your agent supports this format. A public skill is workflow guidance, not a credential or an authorization.
+
+[Lightcone](https://github.com/Svyable/lightcone) is the evidence-backed research graph; Snowball is the operating procedure for making its verified forward moves. No private user history, tokens or notification settings are included. The proof-search protocol is experimental; no benchmark superiority is claimed.
+
+Respect every project's contribution rules and existing source licenses. A green CI badge is neither a human review nor permission to merge.
