@@ -7,6 +7,7 @@ Snowball helps contributors and their research agents find useful work, check th
 - [Snowball skill](SKILL.md): reusable instructions for contributor triage, choosing mathematical attacks, reciprocal review, and upstream landing.
 - [Claim-first concurrency guard](references/claim-guard.md): detect duplicate declared proof writers, same-head checks, clashing branch ownership and competing cache mutators before working.
 - [Verification and landing gates](references/verification.md): a portable exact-head receipt and review checklist.
+- [Shared decisions and energy budgets](references/shared-decision.md) explains the E065 single-case and subset witnesses.
 - [Graph-guided proof-search experiment](references/graph-search.md): bridge compiled Lean dependencies to mathematical tactics, with a matched baseline and leakage controls.
 
 - [Tactic distillation](references/tactic-distillation.md): convert research discoveries into reusable mechanism cards; retain only evidence-backed transfers.
@@ -18,6 +19,8 @@ Snowball helps contributors and their research agents find useful work, check th
 - [Attaining a peak bound](references/attaining-signs.md) shows how to choose signed endpoints and handle shared inputs.
 
 - [Minimum common reserve](references/common-reserve.md) derives a shared optimum and its sensitivity from a row-level coverage test (EnergyLib E066).
+
+- [Two-region reserve](references/corridor.md) shows when maxima from different outages must be added.
 
 ## Use with any agent
 
