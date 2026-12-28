@@ -23,3 +23,19 @@ Inspired by LeanGraphSearch ([arXiv:2610.22339](https://arxiv.org/abs/2610.22339
 - Reviewer preview: show direct caller impact and changed premises at the pinned head, distinguishing type uses and elaborated proof references. Human judgment remains needed.
 
 This is an experimental protocol, not an established proof-search speedup. Start with small held Svyable targets and a frozen baseline. Publish retrospective evidence only after exact tests.
+
+## Reproduce the first implementation
+
+The [offline Python CLI](../tools/graph_search.py) accepts the exporter NDJSON and an externally verified 40-character Git SHA. It cannot authenticate that supplied head by itself. Verify the donor checkout with `git rev-parse HEAD` before compiling/exporting. Only use trusted pinned imports; the exporter may execute initializers.
+
+```sh
+PYTHONPATH=tools python3 -B -m unittest discover -s tests -p test_graph_search.py -v
+python3 tools/graph_search.py --export evidence.ndjson --repo owner/repo --head FULL_COMMIT_SHA search \
+  --goal 'desired theorem statement' --context 'current imports and hypotheses' \
+  --k 12 --seed-count 4 --hops 2 --node-budget 100 --edge-budget 500 \
+  --exclude Existing.Target
+```
+
+Replace the placeholders with actual values. Optional failure memory is keyed by exact repo, SHA, Lean version, export digest, goal and context; it only downranks retrieval, never rejects a mathematical proof. The CLI's output is retrieval-only, even if all reported axioms are standard.
+
+[Predeclared cases](../examples/graph-benchmark-cases.json) and [workflow](../.github/workflows/graph-guided-retrieval.yml) reproduce the initial MEL sample using the pinned exporter. Run the workflow manually if Actions is available. Initial [exact-head benchmark](https://github.com/Svyable/snowball/actions/runs/52317877544): 8 modules, 6 goals, 13 direct local theorem dependencies; lexical top-12 and graph top-12 each found 5/13. No demonstrated benefit on this sample. All six regression tests passed. Proof completion was not tested. This honest null result is a starting baseline, not a reason to tune on the holdout or claim a speedup.
