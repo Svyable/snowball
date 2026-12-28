@@ -31,6 +31,12 @@ A definition may elaborate correctly while a proposed theorem about it is false.
 
 The WaveLib W068 case study is [the native Fourier PR](https://github.com/Svyable/WaveLib/pull/3): transport finite vectors through Mathlib's bundled discrete Fourier linear equivalence, derive inversion, and test wrong sign plus missing energy normalization. The local catalog test checks that a proposed solution remains open unless its own matching theorem receipt is present. This is a reusable proof-task closure protocol, not a claim about mathematical priority, numerical FFT accuracy, or a completed upstream review.
 
+## Recover after a workspace reset
+
+Cloud research workspaces and their caches can disappear between sessions. Preserve each candidate on an authorized isolated source branch, with exact source and dependency pins and a truthful status. Store separate audit/replay receipts when they actually finish; an interrupted process or lost local log is not a verified result. Do not label a candidate theorem complete before its proof gates settle.
+
+If several lanes use the same locked Lean and Mathlib revision, designate one cache owner to restore the official pinned toolchain and needed dependency closure. Other agents contribute the union of required import roots and read the resulting cache without concurrent mutation. Build and replay only the affected native modules, avoid repeating downloads or triggering unrelated CI, and do not reuse compiled files against mismatched source or versions. This is coordination around evidence, not a fixed assignment of intellectual roles.
+
 ## Failure controls
 
 A successful source scan can be missing the actual declaration, a definition can be semantically misleading, an unqualified strict theorem can fail at equality, and a green build can be for an obsolete revision. Test each separately. In finite models, try empty, zero, negative-domain, tie and binding cases. At scale, enforce the schema mechanically and still read the mathematical task statement. Record resolved defects and repeat only the relevant gates.

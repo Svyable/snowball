@@ -47,7 +47,7 @@ Use [verification and landing gates](references/verification.md). Lean kernel ve
 
 Record source commit and command/run/job links. If the head changes, reset exact-head status and repeat relevant checks. A passed historical run is not a current-head receipt.
 
-For new research libraries or large foundations, use the [kernel-seeded contributor catalog](references/kernel-seeded-catalogs.md): separate declarations, exact proof evidence and open theorem tasks; self-review hypotheses and falsifiers before publication. One cohesive batch per repository, no issue flooding, artifact-only website regeneration.
+For new research libraries or large foundations, use the [kernel-seeded contributor catalog](references/kernel-seeded-catalogs.md): separate declarations, exact proof evidence and open theorem tasks; self-review hypotheses and falsifiers before publication. One cohesive batch per repository, no issue flooding, artifact-only website regeneration. For interdisciplinary clients, use the [native cross-library bridge protocol](references/native-cross-library-bridges.md): exact compatible donor pins, actual typed imports, isolated package, independently verified proof and scoped practitioner instrument.
 
 ## 5. Land as a good citizen
 

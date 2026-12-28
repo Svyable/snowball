@@ -10,7 +10,13 @@ Starting rolling upstream. A portable workflow for contributors and their resear
 
 - [Kernel-seeded contributor catalogs](references/kernel-seeded-catalogs.md): scale definitions and open proof tasks without confusing compilation with theorem truth.
 
+- [Native cross-library bridges](references/native-cross-library-bridges.md): pin compatible donor sources, prove actual typed adapters, replay them and expose scoped no-install practitioner instruments.
+
+- [Attaining a peak bound](references/attaining-signs.md) shows how to choose signed endpoints and handle shared inputs.
+
 ## Use with any agent
+
+[Open-library snowball prompt](OPEN-LIBRARY-SNOWBALL.md): claim a distinct native proof seam, verify it, and turn it into a useful practitioner instrument when possible.
 
 Share this repository and ask: “Read the Snowball skill, apply it to my authorized project, identify one concrete blocker or reusable bridge, and show me exact verification evidence. Do not post or merge without permission.” Copy the skill and its references into your own skill directory if your agent supports this format. A public skill is workflow guidance, not a credential or an authorization.
 
@@ -21,5 +27,3 @@ Respect every project's contribution rules and existing source licenses. A green
 ## Start with a ChatGPT Dot
 
 The [Dot research setup](DOT-RESEARCH-SETUP.md) includes copyable frontier/wild-source scout, mention/CI monitor, and scoped proof-worker prompts. Start read-only, compare a one-off result, then schedule only useful work. The guide includes a matched-budget refinement loop and the first honest graph-retrieval baseline.
-
-- [Attaining a peak bound](references/attaining-signs.md) gives a scalar decision rule and a failed transfer test for shared inputs.

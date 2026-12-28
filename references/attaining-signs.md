@@ -20,7 +20,10 @@ for necessity. noiseBudget_gain_iff converts the budget to an editable control.
 read the same sample. They always cancel, though summing magnitudes gives 2B.
 The sufficient upper bound survives. To seek a sharp bound, group equal delays before
 choosing signs and exclude taps that still read zero padding at the selected time.
-This is a proposed transfer. No W086 proof or transfer benchmark is claimed.
+[W086](https://github.com/Svyable/WaveLib/blob/93d874759e9557863e9a741b50e0476307bc3c07/WaveLib/Multipath.lean)
+implements this repair in multipath_grouped and multipath_attains.
+[Kernel replay](https://github.com/Svyable/WaveLib/actions/runs/52362609060) covers both.
+Try the [Echo Desk](https://svyable.github.io/WaveLib/echo/) with coincident and separated delays.
 
 Original card drafted with OpenAI Codex assistance. WaveLib PR #5 checks the donor module. See the
 Lean proof workflow. No claim of a new mathematical inequality.
