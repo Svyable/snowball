@@ -7,11 +7,12 @@ const roles=new Set(["writer","reviewer"]);
 const gateStates=new Set(["planned","running","passed","failed"]);
 const nonempty=s=>typeof s==="string"&&s.trim()===s&&s.length>0;
 function demand(condition,message){if(!condition)throw Error(message);}
+const repoKey=repo=>repo.toLowerCase(); // GitHub owner/repository names are case-insensitive.
 function endpoint(e,label){
  demand(e&&nonempty(e.repo)&&REPO.test(e.repo)&&kinds.has(e.kind)&&nonempty(e.target)&&nonempty(e.scope),label+": expected repo, kind, target and exact scope");
- return JSON.stringify([e.repo,e.kind,e.target,e.scope]);
+ return JSON.stringify([repoKey(e.repo),e.kind,e.target,e.scope]);
 }
-function branchKey(b){return JSON.stringify([b.repo,b.ref]);}
+function branchKey(b){return JSON.stringify([repoKey(b.repo),b.ref]);}
 function assertBranch(b,label){
  demand(b&&nonempty(b.repo)&&REPO.test(b.repo)&&nonempty(b.ref)&&b.ref.startsWith("refs/heads/")&&nonempty(b.base)&&SHA.test(b.base)&&nonempty(b.head)&&SHA.test(b.head),label+": branch repo/ref and exact base/head required");
 }
@@ -51,26 +52,31 @@ export function auditSnapshot(snapshot){
   demand(c.gate&&nonempty(c.gate.key)&&gateStates.has(c.gate.status)&&c.gate.head===c.branch.head,id+": gate must bind exact branch head");
   demand(c.cache&&["none","read","mutate"].includes(c.cache.mode),id+": explicit cache mode required");
   if(c.cache.mode!=="none")demand(nonempty(c.cache.toolchain)&&nonempty(c.cache.mathlib)&&SHA.test(c.cache.mathlib),id+": exact toolchain and Mathlib pin required");
-  if(c.parent)demand(nonempty(c.parent.claimId)&&nonempty(c.parent.head)&&SHA.test(c.parent.head),id+": child requires exact parent claim/head");
+  if(c.parent)demand(nonempty(c.parent.claimId)&&nonempty(c.parent.head)&&SHA.test(c.parent.head)&&[undefined,"stack","import"].includes(c.parent.relation),id+": child requires exact parent claim/head and valid relation");
+  demand(!(c.parent&&c.supersedes),id+": parent and handoff must be separate recorded edges");
   if(c.supersedes)demand(nonempty(c.supersedes),id+": invalid handoff predecessor");
   const row={...c,key};ids.set(id,row);return row;
  });
  for(const c of rows){
   if(c.parent){
    const p=ids.get(c.parent.claimId);
-   demand(p&&p.id!==c.id&&p.branch.repo===c.branch.repo&&p.branch.head===c.parent.head&&c.branch.base===c.parent.head,c.id+": child must name existing same-repo exact parent head as base");
+   demand(p&&p.id!==c.id&&p.branch.head===c.parent.head,c.id+": child must name existing exact parent head");
+   if(c.parent.relation==="import"){
+    const d=c.parent.dependency;
+    demand(repoKey(p.branch.repo)!==repoKey(c.branch.repo)&&d&&nonempty(d.repo)&&REPO.test(d.repo)&&repoKey(d.repo)===repoKey(p.branch.repo)&&d.revision===c.parent.head,c.id+": cross-repo import must declare actual exact parent repository/dependency pin");
+   }else demand(repoKey(p.branch.repo)===repoKey(c.branch.repo)&&c.branch.base===c.parent.head,c.id+": stacked child requires same-repo exact parent head as base");
    demand(p.key!==c.key,c.id+": derivative needs a distinct declared endpoint/scope");
   }
   if(c.supersedes){
    const p=ids.get(c.supersedes);
    demand(p&&p.id!==c.id&&["released","checkpointed","completed"].includes(p.status)&&p.key===c.key,c.id+": handoff predecessor must be inactive and same canonical endpoint");
-   demand(p.branch.repo===c.branch.repo&&p.branch.head===c.branch.base,c.id+": handoff must use checkpoint head as new base");
+   demand(repoKey(p.branch.repo)===repoKey(c.branch.repo)&&p.branch.head===c.branch.base,c.id+": handoff must use checkpoint head as new base");
   }
  }
- // Detect cycles even in inactive recorded child relationships.
+ // Detect cycles across either relationship, including inactive claims.
  for(const c of rows){
   const seen=new Set([c.id]);let q=c;
-  while(q.parent){q=ids.get(q.parent.claimId);demand(!seen.has(q.id),"cyclic parent chain");seen.add(q.id);}
+  while(q.parent||q.supersedes){q=ids.get(q.parent?.claimId??q.supersedes);demand(!seen.has(q.id),"cyclic parent/handoff chain");seen.add(q.id);}
  }
  const active=rows.filter(c=>c.status==="active");
  const findings=[];
@@ -82,11 +88,11 @@ export function auditSnapshot(snapshot){
   if(writers&&branchKey(a.branch)===branchKey(b.branch))add("branch-writers","conflict",a,b,branchKey(a.branch),"Freeze pushes; compare observed head and coordinate one branch writer or separate branches with explicit leases.");
   // A review is not a competing write. An explicit child on the parent's
   // current pinned head may touch the same files without a parallel-base warning.
-  if(writers&&a.branch.repo===b.branch.repo&&a.branch.base===b.branch.base&&branchKey(a.branch)!==branchKey(b.branch)&&!derived(a,b)&&!derived(b,a)){
+  if(writers&&repoKey(a.branch.repo)===repoKey(b.branch.repo)&&a.branch.base===b.branch.base&&branchKey(a.branch)!==branchKey(b.branch)&&!derived(a,b)&&!derived(b,a)){
    const collisions=[];for(const p of a.paths)for(const q of b.paths)if(overlap(p,q))collisions.push([p,q]);
    if(collisions.length)add("parallel-path-overlap","review",a,b,collisions,"Inspect actual diffs and split/sequence the shared files. Overlap alone does not prove duplicate mathematics.");
   }
-  if(a.branch.repo===b.branch.repo&&a.branch.head===b.branch.head&&a.gate.key===b.gate.key&&a.gate.status==="running"&&b.gate.status==="running")add("same-head-gate","conflict",a,b,{head:a.branch.head,gate:a.gate.key},"Keep one running check of this exact gate/head; reuse its receipt. Name a genuinely independent required gate separately.");
+  if(repoKey(a.branch.repo)===repoKey(b.branch.repo)&&a.branch.head===b.branch.head&&a.gate.key===b.gate.key&&a.gate.status==="running"&&b.gate.status==="running")add("same-head-gate","conflict",a,b,{head:a.branch.head,gate:a.gate.key},"Keep one running check of this exact gate/head; reuse its receipt. Name a genuinely independent required gate separately.");
   if(a.cache.mode==="mutate"&&b.cache.mode==="mutate"&&a.cache.toolchain===b.cache.toolchain)add("cache-mutators","conflict",a,b,{toolchain:a.cache.toolchain,mathlib:[a.cache.mathlib,b.cache.mathlib]},"Stop one mutator; coordinate a single cache owner for this exact toolchain. Other consumers use pinned artifacts read-only.");
  }
  const conflicts=findings.filter(f=>f.severity==="conflict").length;

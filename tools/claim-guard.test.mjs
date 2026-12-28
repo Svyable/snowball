@@ -60,3 +60,28 @@ test("invalid snapshots fail closed: stale gate, reviewer writer, traversal, cyc
 test("audit is deterministic and does not mutate input or authorize action",()=>{
  const q=snap([claim()]);const before=JSON.stringify(q);assert.deepEqual(auditSnapshot(q),auditSnapshot(q));assert.equal(JSON.stringify(q),before);assert.match(auditSnapshot(q).decision,/refresh live claims/);
 });
+
+test("GitHub repo owner/name case is normalized; declaration and scope remain exact",()=>{
+ const a=claim("a",{gate:{key:"compile:Math.Spine",status:"running",head:sha("b")}});
+ const B=claim("b",{endpoint:{...a.endpoint,repo:"EXAMPLE/Math"},branch:{...a.branch,repo:"Example/MATH"},gate:{...a.gate}});
+ const c=codes([a,B]);assert.ok(c.includes("duplicate-endpoint"));assert.ok(c.includes("branch-writers"));assert.ok(c.includes("same-head-gate"));
+ const distinct={...B,endpoint:{...B.endpoint,scope:"Exact-main"},branch:{...B.branch,ref:"refs/heads/two"}};
+ assert.ok(!codes([a,distinct]).includes("duplicate-endpoint"));assert.ok(codes([a,distinct]).includes("parallel-path-overlap"));
+ const alias={from:{repo:"Example/Math",kind:"declaration",target:"Math.spine",scope:"exact-main"},to:{...a.endpoint,repo:"EXAMPLE/MATH"},evidence:"Exact reviewed mapping"};
+ assert.ok(codes([a,{...distinct,endpoint:{...alias.from,repo:"example/math"}}],[alias]).includes("duplicate-endpoint"));
+});
+test("cross-repo exact native import is a distinct child, not a same-repo base",()=>{
+ const parent=claim("p"),child=claim("importer",{endpoint:{repo:"example/client",kind:"declaration",target:"Client.bridge",scope:"native-bridge"},branch:{...branch("bridge",sha("d"),sha("c")),repo:"example/client"},gate:{key:"compile:Client.bridge",status:"running",head:sha("c")},parent:{claimId:"p",head:sha("b"),relation:"import",dependency:{repo:"EXAMPLE/Math",revision:sha("b")}}});
+ assert.deepEqual(codes([parent,child]),[]);
+ const bad={...child,parent:{...child.parent,dependency:{...child.parent.dependency,revision:sha("e")}}};
+ assert.throws(()=>codes([parent,bad]),/exact parent repository\/dependency pin/);
+ assert.throws(()=>codes([parent,{...child,parent:{claimId:"p",head:sha("b")}}]),/same-repo exact parent head/);
+});
+test("reject cycles in inactive handoffs and mixed parent/handoff chains, and two edges on one record",()=>{
+ const h=(id,scope="exact-main",more={})=>claim(id,{status:"checkpointed",endpoint:target(scope),branch:branch(id,sha("b"),sha("b")),gate:{key:"compile:Math.Spine",status:"passed",head:sha("b")},...more});
+ const a=h("a","x",{supersedes:"b"}),b=h("b","x",{supersedes:"a"});
+ assert.throws(()=>codes([a,b]),/cyclic parent\/handoff chain/);
+ const w=h("w","x",{parent:{claimId:"x",head:sha("b")}}),x=h("x","y",{supersedes:"y"}),y=h("y","y",{parent:{claimId:"z",head:sha("b")}}),z=h("z","x",{supersedes:"w"});
+ assert.throws(()=>codes([w,x,y,z]),/cyclic parent\/handoff chain/);
+ assert.throws(()=>codes([{...w,supersedes:"z"},x,y,z]),/separate recorded edges/);
+});
