@@ -28,6 +28,8 @@ Use [Lightcone](https://github.com/Svyable/lightcone) to track evidence and know
 
 ## 3. Attack the mathematical obstruction
 
+Use the [question-first attack](references/question-first-attack.md): find a real source or collaborator gap, formulate one mathematically decisive question, answer it in Lean, then return the independently checked result through an authorized, specific invitation. Scale discovery and reuse, not public notifications.
+
 Write the exact statement with all quantifiers and hypotheses. Try the smallest counterexample after dropping each essential hypothesis. Work backward from the target to the missing interface, and forward from existing certified premises. 
 - **Prune to the spine:** isolate the minimal load-bearing inequality/identity; kill ineffective routes with explicit falsifiers.
 - **Mirror and shadow:** transport along a proved equivalence, quotient, symmetry, or duality; don't substitute analogy for a theorem.
