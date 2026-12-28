@@ -37,6 +37,8 @@ Write the exact statement with all quantifiers and hypotheses. Try the smallest 
 
 Prefer a native API with a small proof and concrete client over a competing definition. For long conjectures, distinguish full statement from a variant, conditional reduction, finite range, or computational check. Do not claim novelty without a scope-matched source audit.
 
+Distill each genuinely reusable discovery into a [portable tactic card](references/tactic-distillation.md): extract the obstruction shape, operation, load-bearing conditions, smallest falsifier and independently verified transfer. Retain the approach rather than a problem-specific transcript.
+
 ## 4. Verify before promotion
 
 Use [verification and landing gates](references/verification.md). Lean kernel verification is necessary, not a certification of scientific modeling, theorem relevance, human review or priority. Pin source/version and actual proof declaration; run exact dependency build, warning policy, repository tests and separate independent replay; audit named axiom dependencies. Test dropped-premise falsifiers and real imports. Never “fix” a proof by changing its proposition, adding a premise, suppressing diagnostics, using hidden axioms, or rewriting protected fingerprints.
