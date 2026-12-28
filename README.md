@@ -21,3 +21,5 @@ Respect every project's contribution rules and existing source licenses. A green
 ## Start with a ChatGPT Dot
 
 The [Dot research setup](DOT-RESEARCH-SETUP.md) includes copyable frontier/wild-source scout, mention/CI monitor, and scoped proof-worker prompts. Start read-only, compare a one-off result, then schedule only useful work. The guide includes a matched-budget refinement loop and the first honest graph-retrieval baseline.
+
+- [Attaining a peak bound](references/attaining-signs.md) gives a scalar decision rule and a failed transfer test for shared inputs.

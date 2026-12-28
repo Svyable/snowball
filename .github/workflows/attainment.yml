@@ -1,0 +1,32 @@
+name: Check signed endpoint example
+on:
+  pull_request:
+    paths: ['references/attaining-signs.md', '.github/workflows/attainment.yml']
+  push:
+    branches: [main]
+    paths: ['references/attaining-signs.md', '.github/workflows/attainment.yml']
+permissions:
+  contents: read
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check example, cancellation and retrieval regressions
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          grep -F 'references/attaining-signs.md' README.md
+          grep -F 'additiveChannel_safe_iff' references/attaining-signs.md
+          python3 - <<'PY'
+          from itertools import product
+          for g,B,M in product(range(-4,5),range(5),range(5)):
+              x = -B if g < 0 else B
+              assert g*x + M == abs(g)*B + M
+              assert max(abs(g*y+z) for y,z in product((-B,B),(-M,M))) == abs(g)*B+M
+              assert x + (-1)*x == 0
+          PY
+          PYTHONPATH=tools python3 -B -m unittest discover -s tests -v
