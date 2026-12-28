@@ -2,7 +2,7 @@ name: Graph-guided retrieval experiment
 on:
   workflow_dispatch:
   push:
-    branches: [main, research/graph-guided-retrieval]
+    branches: [main, research/graph-guided-retrieval, research/strict-holdout-closure]
     paths:
       - 'tools/graph_search.py'
       - 'tests/test_graph_search.py'
