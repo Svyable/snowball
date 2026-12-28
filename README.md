@@ -43,3 +43,5 @@ Respect every project's contribution rules and existing source licenses. A green
 The [Dot research setup](DOT-RESEARCH-SETUP.md) includes copyable frontier/wild-source scout, mention/CI monitor, and scoped proof-worker prompts. Start read-only, compare a one-off result, then schedule only useful work. The guide includes a matched-budget refinement loop and the first honest graph-retrieval baseline.
 
 [Reachable rails](references/reachable-rail.md) connects cancellation, quantization and error contracts.
+
+- [Crossed choices](references/crossed-bids.md) compares all optimal quantities after a unit price cut.
