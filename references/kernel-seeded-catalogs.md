@@ -19,6 +19,18 @@ A definition may elaborate correctly while a proposed theorem about it is false.
 - Publish from an allowlisted generated artifact on accepted source updates, including PRs that did not touch docs. No bot-generated commits back to main (avoids recursive CI). A Pages success is not proof verification.
 - After the seed is verified, choose one genuine multi-library client with exact typed imports. A proposed dependency edge is not independent adoption. Use Lightcone for the actual evidence links and Snowball for the workflow.
 
+## Closing a task without manual badge management
+
+**Tactic: bind → audit → resolve.** A contributor should be able to claim an existing seam by connecting its stable task ID to a concrete public proof declaration and module. Record this as a candidate solution, not an assertion that the task is solved.
+
+- First search actual native APIs and prove interface equality or a transport lemma. A definition that looks different may already be one side of a bundled equivalence. Check inverse direction and units or normalization, and construct the smallest counterexample to the wrong convention.
+- Keep the task's authored proposed statement intact. Add a solution declaration, native module, and named audit targets. Make the CI audit union of names from the task manifest, so the next contributor need not edit workflow logic.
+- Derive the displayed verified state only from a matching **named theorem** audit whose source blob and full dependency closure match. A definition audit, module-level replay alone, source-only declaration, stale receipt, or a green Pages run cannot close a task. Show proposed solutions separately to reduce duplicated work.
+- Record the exact checked source commit in a receipt after the proof gate and replay. If adding the receipt is a documentation-only commit, explicitly prove source/dependency equivalence with the checked commit and run cheap artifact tests. Do not require proof CI to rerun simply to include the receipt that describes it. Do not represent the subsequent documentation head as the proof head.
+- Make the website filter open versus verified tasks and test both valid matching receipts and missing/stale/definition-only negative cases. The generated inventory is not a kernel checker; it matches independently established evidence.
+
+The WaveLib W068 case study is [the native Fourier PR](https://github.com/Svyable/WaveLib/pull/3): transport finite vectors through Mathlib's bundled discrete Fourier linear equivalence, derive inversion, and test wrong sign plus missing energy normalization. The local catalog test checks that a proposed solution remains open unless its own matching theorem receipt is present. This is a reusable proof-task closure protocol, not a claim about mathematical priority, numerical FFT accuracy, or a completed upstream review.
+
 ## Failure controls
 
 A successful source scan can be missing the actual declaration, a definition can be semantically misleading, an unqualified strict theorem can fail at equality, and a green build can be for an obsolete revision. Test each separately. In finite models, try empty, zero, negative-domain, tie and binding cases. At scale, enforce the schema mechanically and still read the mathematical task statement. Record resolved defects and repeat only the relevant gates.
