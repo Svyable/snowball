@@ -20,6 +20,8 @@ Snowball helps contributors and their research agents find useful work, check th
 
 - [Minimum common reserve](references/common-reserve.md) derives a shared optimum and its sensitivity from a row-level coverage test (EnergyLib E066).
 
+- [Two-region reserve](references/corridor.md) shows when maxima from different outages must be added.
+
 ## Use with any agent
 
 [Open-library snowball prompt](OPEN-LIBRARY-SNOWBALL.md): claim a distinct native proof seam, verify it, and turn it into a useful practitioner instrument when possible.
