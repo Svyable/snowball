@@ -13,3 +13,11 @@ The witness can change when inputs change. It need not exist for multiple indepe
 Use the [E065 specification](https://svyable.github.io/EnergyLib/tasks/#E065) to reproduce the scalar case. Check the signed endpoint against a direct feasibility test before applying the technique elsewhere.
 
 Prepared with OpenAI Codex assistance for the Open Library Snowball.
+
+## When a shared budget couples the cases
+
+A single hour can explain the tightest power cap. It can miss the energy cap. For any finite family of signed costs aᵢ, the sum of their positive parts is the maximum of Σᵢ∈S aᵢ over all subsets S. Every subset is bounded by that sum, and selecting exactly the positive terms gives equality. Include the empty subset or separately check a nonnegative budget.
+
+In the [outage extension](https://github.com/Svyable/EnergyLib/blob/c2e0a5e9eec70cd02e1242ab6be6189184acf9c0/EnergyLib/Reliability/Outage.lean), take aᵢ = (Dᵢ − F + r)hᵢ for hᵢ > 0. Rearrange each subset inequality into an upper bound on r. This recovers the shared-decision pattern with a group of hours as the witness. The same technique applies to a common service target financed from a budget of nontransferable shortfalls.
+
+Test with a low-demand hour following a high-demand hour. A signed total that cancels them can silently give the model free recharging. If recharge is genuinely available, prove its state transitions separately. For large inputs, testing a proposed retirement only requires a single pass through the shortfalls. Exhaustive subset enumeration is for small demonstrations.
