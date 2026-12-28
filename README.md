@@ -15,3 +15,7 @@ Share this repository and ask: “Read the Snowball skill, apply it to my author
 [Lightcone](https://github.com/Svyable/lightcone) is the evidence-backed research graph; Snowball is the operating procedure for making its verified forward moves. No private user history, tokens or notification settings are included. The proof-search protocol is experimental; no benchmark superiority is claimed.
 
 Respect every project's contribution rules and existing source licenses. A green CI badge is neither a human review nor permission to merge.
+
+## Start with a ChatGPT Dot
+
+The [Dot research setup](DOT-RESEARCH-SETUP.md) includes copyable frontier/wild-source scout, mention/CI monitor, and scoped proof-worker prompts. Start read-only, compare a one-off result, then schedule only useful work. The guide includes a matched-budget refinement loop and the first honest graph-retrieval baseline.
