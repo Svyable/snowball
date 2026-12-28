@@ -10,6 +10,7 @@ Snowball helps contributors and their research agents find useful work, check th
 - [Shared decisions and energy budgets](references/shared-decision.md) explains the E065 single-case and subset witnesses.
 - [Graph-guided proof-search experiment](references/graph-search.md): bridge compiled Lean dependencies to mathematical tactics, with a matched baseline and leakage controls.
 
+- [Quantized endpoints](references/quantized-endpoints.md) shows when one rail determines the peak after rounding and signed gain.
 - [Tactic distillation](references/tactic-distillation.md): convert research discoveries into reusable mechanism cards; retain only evidence-backed transfers.
 
 - [Kernel-seeded contributor catalogs](references/kernel-seeded-catalogs.md): scale definitions and open proof tasks without confusing compilation with theorem truth.
