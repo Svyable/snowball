@@ -40,3 +40,31 @@ On each authorized discovery pass, select at most a few nonduplicative candidate
 A reusable tactic earns its place through compression (fewer independent obstacles), transfer (real consumers), sharpness (verified boundary), and reviewability (small stable interface). Measure these separately; proof kernel verification is not a novelty or impact score.
 
 See [verification.md](verification.md) and [graph-search.md](graph-search.md). The shared public tactic shelf can live here, while problem-specific receipts and dependency events remain in the authorized project and Lightcone.
+
+## Distance to consistency
+
+Do not stop at a Boolean satisfiability test. Given a claim and an explicitly specified set of admissible counterfactual inputs, measure the infimum of a meaningful discrepancy among inputs making the claim consistent. Seek an attained exact value, a sound lower bound and an independent extremal certificate. Separate an impossible model from missing context, and distinguish the nearest compatible mathematical input from an actual input record. Never use an audit certificate as a determination of intent.
+
+```yaml
+id: distance-to-consistency
+version: 1
+trigger: individually plausible claims conflict, or a reported optimum fails its certificate
+input_shape: observed aggregate constraints, fixed assumptions, admissible comparison space, nonnegative cost
+operation: derive a separating inequality or projection, then match its lower bound with an attaining mathematical witness
+requirements: [precise common population or fixed design, explicit mutable dimensions, stated norm or cost, exact source provenance]
+output_shape: attained discrepancy threshold, incompatible certificate, or precise conditional bound
+preserves: [fixed margins or design, original evidence, exact scope, distinction between feasibility and intent]
+cost_or_loss: admissible set can be empty; a compatible summary does not authenticate records
+falsifier: three individually valid equality/equality/disequality pair tables on two units have no joint histogram; one-dimensional regression can be compatible only after a nonzero hypothetical adjustment
+source: {url: "https://github.com/Svyable/FraudLib/pull/2", revision: "1acd2a7138a80ca3d786cfc90517a8b138a0a178", attribution: "Classical marginal feasibility; new formal diagnostic synthesis in FraudLib; no priority claim"}
+verification: {stage: independently replayed, evidence: ["https://github.com/Svyable/FraudLib/actions/runs/52405772777", "https://github.com/Svyable/matheconlib/actions/runs/52405622470"]}
+transfer: {target: "Constrained regression audit and overlapping-table discrepancy", missing_interface: "Exact allowed-edit subspace or coordinatewise discrepancy budget", evidence: "https://github.com/Svyable/matheconlib/compare/b5e482b87f5b0159d814865d5e10bef925289f38...cca82f54618731da2f4c330d50ccc71811517d45"}
+retire_if: another native mechanism proves the same certificate or the domain assumptions do not transfer
+```
+
+**Two independently replayed instances:**
+
+- Fixed-design rank-free least squares: the unrestricted minimum squared outcome discrepancy for a reported coefficient is the excess squared residual norm above an optimum. For a constrained linear edit space, compatibility is a range-membership condition; when feasible, projecting out its kernel produces the unique minimum-norm witness. The checked synthetic two-value case has minimum squared discrepancy 2 with both coordinates available, 4 with one fixed, and no feasible comparison when both are fixed. This is a held downstream MEL leaf, not a merged or empirical misconduct result.
+- Three exact binary pair tables on the same population with fixed one-way counts: each local pair may be valid while no joint histogram exists. The feasible triple count is an interval; at most one global triangle constraint can be positively violated. The positive gap equals the minimum total absolute discrepancy of any compatible pair-summary triple, and is attained in Lean. See [FraudLib F004](https://github.com/Svyable/FraudLib/pull/2). The site is a separate tested implementation, not extracted Lean code. Weighted/capped/minimax extensions remain proposed until their own verification.
+
+The portable workflow is to discover a certificate on the boundary, make the distance explicit, prove a lower bound and attain it, and test the case where the permitted comparison space changes. No-world-first claims, no modification of original evidence, and no accusations from an arithmetic inconsistency.
