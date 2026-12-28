@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-28T00:00:00Z",
+  "aliases": [
+    {
+      "from": {
+        "repo": "example/math",
+        "kind": "declaration",
+        "target": "Math.spine",
+        "scope": "exact-main"
+      },
+      "to": {
+        "repo": "example/math",
+        "kind": "task",
+        "target": "T-01",
+        "scope": "exact-main"
+      },
+      "evidence": "Synthetic explicit catalog mapping"
+    }
+  ],
+  "claims": [
+    {
+      "id": "proof-1",
+      "owner": "worker-a",
+      "role": "writer",
+      "status": "active",
+      "endpoint": {
+        "repo": "example/math",
+        "kind": "task",
+        "target": "T-01",
+        "scope": "exact-main"
+      },
+      "branch": {
+        "repo": "example/math",
+        "ref": "refs/heads/research/spine",
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "paths": [
+        "Math/Spine.lean"
+      ],
+      "gate": {
+        "key": "compile:Math.Spine",
+        "status": "running",
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "cache": {
+        "mode": "mutate",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "mathlib": "ffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    {
+      "id": "duplicate",
+      "owner": "worker-b",
+      "role": "writer",
+      "status": "active",
+      "endpoint": {
+        "repo": "example/math",
+        "kind": "declaration",
+        "target": "Math.spine",
+        "scope": "exact-main"
+      },
+      "branch": {
+        "repo": "example/math",
+        "ref": "refs/heads/research/spine",
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "paths": [
+        "Math/Spine.lean"
+      ],
+      "gate": {
+        "key": "compile:Math.Spine",
+        "status": "running",
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "cache": {
+        "mode": "mutate",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "mathlib": "ffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    {
+      "id": "independent-review",
+      "owner": "worker-c",
+      "role": "reviewer",
+      "status": "active",
+      "endpoint": {
+        "repo": "example/math",
+        "kind": "task",
+        "target": "T-01",
+        "scope": "exact-main"
+      },
+      "branch": {
+        "repo": "example/math",
+        "ref": "refs/heads/research/spine",
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "paths": [],
+      "gate": {
+        "key": "kernel-replay:Math.Spine",
+        "status": "running",
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "cache": {
+        "mode": "read",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "mathlib": "ffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    {
+      "id": "downstream",
+      "owner": "worker-d",
+      "role": "writer",
+      "status": "active",
+      "endpoint": {
+        "repo": "example/math",
+        "kind": "declaration",
+        "target": "Math.consumer",
+        "scope": "native-client"
+      },
+      "branch": {
+        "repo": "example/math",
+        "ref": "refs/heads/research/consumer",
+        "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "head": "cccccccccccccccccccccccccccccccccccccccc"
+      },
+      "parent": {
+        "claimId": "proof-1",
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "paths": [
+        "Math/Spine.lean",
+        "Math/Consumer.lean"
+      ],
+      "gate": {
+        "key": "compile:Math.Consumer",
+        "status": "planned",
+        "head": "cccccccccccccccccccccccccccccccccccccccc"
+      },
+      "cache": {
+        "mode": "read",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "mathlib": "ffffffffffffffffffffffffffffffffffffffff"
+      }
+    }
+  ]
+}
