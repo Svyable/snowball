@@ -26,6 +26,8 @@ Snowball helps contributors and their research agents find useful work, check th
 
 - [Two-region reserve](references/corridor.md) shows when maxima from different outages must be added.
 
+- [Directed grid cuts](references/grid-cuts.md) turns transshipment into a siting test and certifies optimal cost with cut prices.
+
 ## Use with any agent
 
 [Open-library snowball prompt](OPEN-LIBRARY-SNOWBALL.md): claim a distinct native proof seam, verify it, and turn it into a useful practitioner instrument when possible.
