@@ -6,6 +6,7 @@ Starting rolling upstream. A portable workflow for contributors and their resear
 - [Verification and landing gates](references/verification.md): a portable exact-head receipt and review checklist.
 - [Graph-guided proof-search experiment](references/graph-search.md): bridge compiled Lean dependencies to mathematical tactics, with a matched baseline and leakage controls.
 
+- [One scenario for a shared decision](references/shared-decision.md) gives an E065 proof pattern and its limits.
 - [Tactic distillation](references/tactic-distillation.md): convert research discoveries into reusable mechanism cards; retain only evidence-backed transfers.
 
 - [Kernel-seeded contributor catalogs](references/kernel-seeded-catalogs.md): scale definitions and open proof tasks without confusing compilation with theorem truth.
