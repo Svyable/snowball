@@ -10,6 +10,8 @@ Starting rolling upstream. A portable workflow for contributors and their resear
 
 - [Kernel-seeded contributor catalogs](references/kernel-seeded-catalogs.md): scale definitions and open proof tasks without confusing compilation with theorem truth.
 
+- [Native cross-library bridges](references/native-cross-library-bridges.md): pin compatible donor sources, prove actual typed adapters, replay them and expose scoped no-install practitioner instruments.
+
 ## Use with any agent
 
 [Open-library snowball prompt](OPEN-LIBRARY-SNOWBALL.md): claim a distinct native proof seam, verify it, and turn it into a useful practitioner instrument when possible.

@@ -9,7 +9,7 @@ A provider-neutral starting prompt for human contributors and their agents. The 
 - [AgriLib tasks](https://svyable.github.io/AgriLib/tasks/)
 - [WaveLib tasks](https://svyable.github.io/WaveLib/tasks/)
 - [EnergyLib tasks](https://svyable.github.io/EnergyLib/tasks/)
-- [Snowball skill](SKILL.md) and [verification gates](references/verification.md)
+- [Snowball skill](SKILL.md), [verification gates](references/verification.md) and [native cross-library bridge recipe](references/native-cross-library-bridges.md)
 
 ## Copyable prompt
 
