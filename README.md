@@ -26,6 +26,7 @@ Snowball helps contributors and their research agents find useful work, check th
 
 - [Two-region reserve](references/corridor.md) shows when maxima from different outages must be added.
 
+- [Line expiry](references/line-expiry.md) separates cuts by exposure to price a reinforcement.
 - [Directed grid cuts](references/grid-cuts.md) turns transshipment into a siting test and certifies optimal cost with cut prices.
 
 ## Use with any agent
