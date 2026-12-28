@@ -10,6 +10,10 @@ Starting rolling upstream. A portable workflow for contributors and their resear
 
 - [Kernel-seeded contributor catalogs](references/kernel-seeded-catalogs.md): scale definitions and open proof tasks without confusing compilation with theorem truth.
 
+- [Native cross-library bridges](references/native-cross-library-bridges.md): pin compatible donor sources, prove actual typed adapters, replay them and expose scoped no-install practitioner instruments.
+
+- [Attaining a peak bound](references/attaining-signs.md) shows how to choose signed endpoints and handle shared inputs.
+
 - [Minimum common reserve](references/common-reserve.md) derives a shared optimum and its sensitivity from a row-level coverage test (EnergyLib E066).
 
 ## Use with any agent
