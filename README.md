@@ -12,6 +12,8 @@ Starting rolling upstream. A portable workflow for contributors and their resear
 
 - [Native cross-library bridges](references/native-cross-library-bridges.md): pin compatible donor sources, prove actual typed adapters, replay them and expose scoped no-install practitioner instruments.
 
+- [Attaining a peak bound](references/attaining-signs.md) shows how to choose signed endpoints and handle shared inputs.
+
 ## Use with any agent
 
 [Open-library snowball prompt](OPEN-LIBRARY-SNOWBALL.md): claim a distinct native proof seam, verify it, and turn it into a useful practitioner instrument when possible.
