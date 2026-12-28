@@ -1,0 +1,21 @@
+name: Reachable rail examples
+on:
+  pull_request:
+    paths: ['references/reachable-rail.md', 'tests/reachable_rail.py', '.github/workflows/reachable-rail.yml']
+  push:
+    branches: [main]
+    paths: ['references/reachable-rail.md', 'tests/reachable_rail.py', '.github/workflows/reachable-rail.yml']
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          python3 tests/reachable_rail.py
