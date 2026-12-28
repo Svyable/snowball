@@ -85,3 +85,17 @@ test("reject cycles in inactive handoffs and mixed parent/handoff chains, and tw
  assert.throws(()=>codes([w,x,y,z]),/cyclic parent\/handoff chain/);
  assert.throws(()=>codes([{...w,supersedes:"z"},x,y,z]),/separate recorded edges/);
 });
+
+test("different-base parallel branches still flag shared paths, with both exact base pins",()=>{
+ const a=claim("a",{paths:[".github/workflows/lean.yml","Math.lean"]});
+ const b=claim("b",{endpoint:target("separate"),branch:branch("two",sha("c"),sha("d")),gate:{key:"compile:consumer",status:"planned",head:sha("d")},paths:[".github/workflows/lean.yml","Other.lean"]});
+ const result=auditSnapshot(snap([a,b])),flag=result.findings[0];
+ assert.equal(result.conflicts,0);assert.equal(result.reviewFlags,1);
+ assert.equal(flag.code,"parallel-path-overlap");assert.equal(flag.details.baseRelation,"different");
+ assert.deepEqual(flag.details.bases,[{claim:"a",revision:sha("a")},{claim:"b",revision:sha("c")}]);
+ assert.deepEqual(flag.details.paths,[[".github/workflows/lean.yml",".github/workflows/lean.yml"]]);
+ const same={...b,branch:{...b.branch,base:sha("a")}};
+ assert.equal(auditSnapshot(snap([a,same])).findings[0].details.baseRelation,"same");
+ const child={...b,branch:{...b.branch,base:sha("b")},parent:{claimId:"a",head:sha("b")}};
+ assert.deepEqual(codes([a,child]),[]);
+});

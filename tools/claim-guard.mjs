@@ -87,10 +87,10 @@ export function auditSnapshot(snapshot){
   if(writers&&a.key===b.key)add("duplicate-endpoint","conflict",a,b,a.key,"Stop later proof writing; compare exact source/receipts and agree one owner or an explicit disjoint scope.");
   if(writers&&branchKey(a.branch)===branchKey(b.branch))add("branch-writers","conflict",a,b,branchKey(a.branch),"Freeze pushes; compare observed head and coordinate one branch writer or separate branches with explicit leases.");
   // A review is not a competing write. An explicit child on the parent's
-  // current pinned head may touch the same files without a parallel-base warning.
-  if(writers&&repoKey(a.branch.repo)===repoKey(b.branch.repo)&&a.branch.base===b.branch.base&&branchKey(a.branch)!==branchKey(b.branch)&&!derived(a,b)&&!derived(b,a)){
+  // current pinned head may touch the same files without a parallel-path warning.
+  if(writers&&repoKey(a.branch.repo)===repoKey(b.branch.repo)&&branchKey(a.branch)!==branchKey(b.branch)&&!derived(a,b)&&!derived(b,a)){
    const collisions=[];for(const p of a.paths)for(const q of b.paths)if(overlap(p,q))collisions.push([p,q]);
-   if(collisions.length)add("parallel-path-overlap","review",a,b,collisions,"Inspect actual diffs and split/sequence the shared files. Overlap alone does not prove duplicate mathematics.");
+   if(collisions.length)add("parallel-path-overlap","review",a,b,{paths:collisions,bases:[{claim:a.id,revision:a.branch.base},{claim:b.id,revision:b.branch.base}],baseRelation:a.branch.base===b.branch.base?"same":"different"},"Inspect actual diffs and split/sequence the shared files. Overlap alone does not prove duplicate mathematics.");
   }
   if(repoKey(a.branch.repo)===repoKey(b.branch.repo)&&a.branch.head===b.branch.head&&a.gate.key===b.gate.key&&a.gate.status==="running"&&b.gate.status==="running")add("same-head-gate","conflict",a,b,{head:a.branch.head,gate:a.gate.key},"Keep one running check of this exact gate/head; reuse its receipt. Name a genuinely independent required gate separately.");
   if(a.cache.mode==="mutate"&&b.cache.mode==="mutate"&&a.cache.toolchain===b.cache.toolchain)add("cache-mutators","conflict",a,b,{toolchain:a.cache.toolchain,mathlib:[a.cache.mathlib,b.cache.mathlib]},"Stop one mutator; coordinate a single cache owner for this exact toolchain. Other consumers use pinned artifacts read-only.");
