@@ -1,0 +1,72 @@
+name: Graph-guided retrieval experiment
+on:
+  push:
+    branches: [research/graph-guided-retrieval]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Test schema, budgets, leakage, and failure identity
+        run: PYTHONPATH=tools python3 -B -m unittest discover -s tests -p test_graph_search.py -v
+      - uses: actions/checkout@v4
+        with:
+          repository: Svyable/matheconlib
+          ref: 03ee86972e7da7a11bf901997323c84ff461fce0
+          path: mel
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 4 --retry-delay 2 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Export actual compiled declarations using existing ReviewEvidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd mel
+          test "$(git rev-parse HEAD)" = 03ee86972e7da7a11bf901997323c84ff461fce0
+          lake exe cache get
+          modules=(
+            MathEconLib.Probability.FinDist.Basic
+            MathEconLib.Probability.FinDist.Expect
+            MathEconLib.Probability.FinDist.Map
+            MathEconLib.Probability.FinDist.TotalVariation
+            MathEconLib.Probability.FinDist.StationaryEnergy
+            MathEconLib.Probability.FinDist.ConditionalOn
+            MathEconLib.Probability.FinDist.ConditionalExpect
+            MathEconLib.Probability.FinDist.Simplex
+          )
+          lake build "${modules[@]}"
+          lake env lean --run scripts/ReviewEvidence.lean "${modules[@]}" > "$RUNNER_TEMP/graph-export.ndjson"
+      - name: Compare predeclared held-out proof dependency recall
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/graph_search.py --export "$RUNNER_TEMP/graph-export.ndjson" \
+            --repo Svyable/matheconlib --head 03ee86972e7da7a11bf901997323c84ff461fce0 \
+            benchmark --cases examples/graph-benchmark-cases.json --k 12 --seed-count 4 \
+            --hops 2 --node-budget 100 --edge-budget 500 > "$RUNNER_TEMP/graph-benchmark.json"
+          python3 - <<'PY'
+          import json,os
+          d=json.load(open(os.path.join(os.environ["RUNNER_TEMP"],"graph-benchmark.json")))
+          print(d["metric"], d["totals"])
+          for row in d["cases"]:
+              print(row["target"], row["baseline"]["count"], row["graph"]["count"], row["truthCount"])
+          print("proof status:", d["proofStatus"], "export:", d["key"]["exportSHA256"])
+          assert d["proofStatus"] == "not_evaluated"
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph-retrieval-evidence
+          path: |
+            ${{ runner.temp }}/graph-export.ndjson
+            ${{ runner.temp }}/graph-benchmark.json
