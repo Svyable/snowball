@@ -115,6 +115,26 @@ def record_failure(graph: dict, key: dict, candidate: str, reason: str) -> dict:
     return {"key": key, "status": "failed_attempt", "candidate": candidate, "reason": reason}
 
 
+def holdout_closure(nodes: dict, targets: set[str]) -> set[str]:
+    """Exclude targets and all represented direct/transitive callers, including type uses.
+
+    This is a conservative in-export leakage control, not proof of temporal or
+    semantic independence outside the selected compiled snapshot.
+    """
+    reverse = {}
+    for name, decl in nodes.items():
+        for dep, _ in decl["edges"]:
+            reverse.setdefault(dep, set()).add(name)
+    excluded = set(targets)
+    pending = deque(sorted(targets))
+    while pending:
+        for caller in sorted(reverse.get(pending.popleft(), ())):
+            if caller not in excluded:
+                excluded.add(caller)
+                pending.append(caller)
+    return excluded
+
+
 def search(graph: dict, repo: str, head: str, goal: str, context: str = "",
            *, k: int = 12, seed_count: int = 4, hops: int = 2,
            node_budget: int = 100, edge_budget: int = 500,
@@ -124,8 +144,10 @@ def search(graph: dict, repo: str, head: str, goal: str, context: str = "",
         raise ValueError("require 1 <= seeds <= k <= node budget, nonnegative hops/edges")
     key = exact_key(graph, repo, head, goal, context)
     failures = matching_failures([] if memory is None else memory, key)
-    nodes, excluded = graph["nodes"], set(exclude)
-    unknown_exclusions = sorted(excluded - nodes.keys())
+    nodes = graph["nodes"]
+    explicit_exclusions = set(exclude)
+    unknown_exclusions = sorted(explicit_exclusions - nodes.keys())
+    excluded = holdout_closure(nodes, explicit_exclusions)
     query = tokens(goal + " " + context)
 
     def lexical(n: str) -> int:
@@ -205,7 +227,8 @@ def search(graph: dict, repo: str, head: str, goal: str, context: str = "",
                  "graphReached": len(paths), "edgeScans": scanned,
                  "edgeBudgetTruncated": truncated_edges, "nodeBudgetSkips": node_skips,
                  "missingExternalDependencies": sorted(missing),
-                 "excludedEdges": excluded_edges, "unknownExclusions": unknown_exclusions},
+                 "excludedEdges": excluded_edges, "unknownExclusions": unknown_exclusions,
+                 "excludedCallers": sorted(excluded - explicit_exclusions)},
         "seeds": seeds,
         "baseline": [audit(n, graph_lane=False) for n in baseline],
         "graph": [audit(n, graph_lane=True) for n in ranked],
@@ -220,13 +243,14 @@ def benchmark(graph: dict, repo: str, head: str, cases: list, **kwargs) -> dict:
     targets = {c["target"] for c in cases}
     if len(targets) != len(cases) or not targets <= nodes.keys():
         raise ValueError("benchmark requires distinct exported held-out targets")
+    excluded = holdout_closure(nodes, targets)
     rows = []
     for case in cases:
         target = case["target"]
-        # All benchmark targets are excluded in both lanes. Ground truth is proof-body
-        # direct dependency on represented theorem nodes; external and other targets omitted.
+        # All targets and their represented callers are excluded in both lanes.
+        # Truth is direct body dependency on eligible represented theorem nodes.
         truth = {n for n in nodes[target]["bodyUses"] or ()
-                 if n in nodes and n not in targets and nodes[n]["kind"] == "theorem"}
+                 if n in nodes and n not in excluded and nodes[n]["kind"] == "theorem"}
         if not truth:
             raise ValueError(f"benchmark case {target} has no represented direct theorem dependency")
         result = search(graph, repo, head, case["goal"], case.get("context", ""),
@@ -243,7 +267,8 @@ def benchmark(graph: dict, repo: str, head: str, cases: list, **kwargs) -> dict:
              for lane in ("baseline", "graph")}
     return {"metric": "micro direct theorem-dependency recall at k",
             "proofStatus": "not_evaluated", "cases": rows, "totals": score,
-            "heldOutTargets": sorted(targets), "key": exact_key(graph, repo, head, "", "")}
+            "heldOutTargets": sorted(targets), "excludedCallers": sorted(excluded - targets),
+            "key": exact_key(graph, repo, head, "", "")}
 
 
 def main() -> None:
