@@ -5,6 +5,7 @@ Snowball helps contributors and their research agents find useful work, check th
 [Start contributing](CONTRIBUTING.md) with a hand calculation, check whether someone already owns the work, or reproduce a result for review.
 
 - [Snowball skill](SKILL.md): reusable instructions for contributor triage, choosing mathematical attacks, reciprocal review, and upstream landing.
+- [Snowball the snowball](references/recursive-experiment.md): test whether an improvement to the method changes the next decision; includes a real dependency pilot and shared agent lingo.
 - [Contribution density and merge receipts](references/contribution-density.md): inexpensive public evidence collection on each merge, not automatic points or proof status.
 - [Question-first attack](references/question-first-attack.md): ask good questions at scale, answer them in Lean, then return useful verified work to real collaborators.
 - [Claim-first concurrency guard](references/claim-guard.md): detect duplicate declared proof writers, same-head checks, clashing branch ownership and competing cache mutators before working.

@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-28T21:28:20Z",
+  "repository": "matheconlib/matheconlib",
+  "scope": "Purposive 30-PR sample of three explicit dependency stacks, not all open PRs. Edges transitive-reduced from PR descriptions; head pins are snapshots, not merge readiness.",
+  "nodes": {
+    "881": {
+      "head": "5a407d4134d427ce03d2492c8c99fbdea9b806c1",
+      "prerequisites": [],
+      "source": "https://github.com/matheconlib/matheconlib/pull/881"
+    },
+    "1361": {
+      "head": "cc63a08afeee1a651b3767ba38ff1691dbdc8803",
+      "prerequisites": [
+        881
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1361"
+    },
+    "1410": {
+      "head": "049a275c819c8fd852b4b29cae45590f0e9c4bb5",
+      "prerequisites": [],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1410"
+    },
+    "1418": {
+      "head": "9fbda610081624e7e9fb4b70743488be020e605e",
+      "prerequisites": [
+        1410
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1418"
+    },
+    "1420": {
+      "head": "6e9746ba47e8b8ddfb5e97df13afbf0a2997eb64",
+      "prerequisites": [
+        1418
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1420"
+    },
+    "1436": {
+      "head": "7fc57a27f5856a98d848db39e84866e95b2644b8",
+      "prerequisites": [],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1436"
+    },
+    "1450": {
+      "head": "69640c411ff4019d2ec13eb6f2fcc877a547e3f4",
+      "prerequisites": [
+        1418
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1450"
+    },
+    "1491": {
+      "head": "52427346de1f88f2630905678e9f3dfd3a6327ff",
+      "prerequisites": [
+        1436
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1491"
+    },
+    "1534": {
+      "head": "21b08fc04339e40ec43f8a8d06ac2317bfbb6bbd",
+      "prerequisites": [
+        1491
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1534"
+    },
+    "1558": {
+      "head": "3a7329a41e86b4dfff30630c562aa41f50c3eebd",
+      "prerequisites": [
+        1534
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1558"
+    },
+    "1569": {
+      "head": "6b35c812acce175a1ee249a6b4f5b5d3eef426f1",
+      "prerequisites": [
+        1420
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1569"
+    },
+    "1571": {
+      "head": "0d2078251168f049b707ef99356693f6e8ba12d5",
+      "prerequisites": [
+        1569
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1571"
+    },
+    "1581": {
+      "head": "c5ad86c15625fd684d59556d19f4a0e95fbe19c6",
+      "prerequisites": [
+        1571
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1581"
+    },
+    "1583": {
+      "head": "f2394b4fed8cc2adeeb048bf364389aa0397d0ed",
+      "prerequisites": [
+        1581
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1583"
+    },
+    "1605": {
+      "head": "0719ca1c25391f559a7dc6cf5780bf256f467cc6",
+      "prerequisites": [
+        1361
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1605"
+    },
+    "1629": {
+      "head": "303424cdfce92032dc68b588dcff9e4d45b2e699",
+      "prerequisites": [
+        1605
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1629"
+    },
+    "1652": {
+      "head": "a0af56a8d6af05bcc827fbda14ee71af727c5a58",
+      "prerequisites": [
+        1629
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1652"
+    },
+    "1653": {
+      "head": "dacb9c2be2f8a16316779b74b8f05736c8aa6517",
+      "prerequisites": [
+        1558
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1653"
+    },
+    "1656": {
+      "head": "e922e9f3939acf719deb636a54fc101f96268541",
+      "prerequisites": [
+        1361
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1656"
+    },
+    "1659": {
+      "head": "de2c0fc79671a3d5685495f1a086678a49a5c79f",
+      "prerequisites": [
+        1656,
+        1583
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1659"
+    },
+    "1673": {
+      "head": "ba22e9e7374d0ffb0361ee48bc4201097ab0ec02",
+      "prerequisites": [
+        1652
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1673"
+    },
+    "1676": {
+      "head": "f3d7583a1502621c5c4ce29f3b41508ba34165ee",
+      "prerequisites": [
+        1653
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1676"
+    },
+    "1687": {
+      "head": "13de9ae836daba1ae7cd915f234eda41b0f157e1",
+      "prerequisites": [
+        1673
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1687"
+    },
+    "1699": {
+      "head": "98f4a2434a45f0a5f7079088c8f1d15461273505",
+      "prerequisites": [
+        1676
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1699"
+    },
+    "1728": {
+      "head": "e881e1738f634a1b7248ee8bd683711b984721d9",
+      "prerequisites": [
+        1699
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1728"
+    },
+    "1743": {
+      "head": "2a400d6957cd47857d9e67c60ab5bbe36b9af8be",
+      "prerequisites": [
+        1450
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1743"
+    },
+    "1754": {
+      "head": "14b14eeb9342650c1741f44567c519c5b65b49db",
+      "prerequisites": [
+        1728,
+        1687
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1754"
+    },
+    "1758": {
+      "head": "5dd45b311635b045cb3504e82b33bf061e9717b0",
+      "prerequisites": [
+        1754
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1758"
+    },
+    "1773": {
+      "head": "df2a2046158293c9228a7c926ed849d9fa5d6b4a",
+      "prerequisites": [
+        1687
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1773"
+    },
+    "1806": {
+      "head": "f8e83844d66477ef3a959bab505246a0914c89f5",
+      "prerequisites": [
+        1773
+      ],
+      "source": "https://github.com/matheconlib/matheconlib/pull/1806"
+    }
+  }
+}
