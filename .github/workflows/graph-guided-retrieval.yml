@@ -1,7 +1,13 @@
 name: Graph-guided retrieval experiment
 on:
+  workflow_dispatch:
   push:
-    branches: [research/graph-guided-retrieval]
+    branches: [main, research/graph-guided-retrieval]
+    paths:
+      - 'tools/graph_search.py'
+      - 'tests/test_graph_search.py'
+      - 'examples/graph-benchmark-cases.json'
+      - '.github/workflows/graph-guided-retrieval.yml'
 permissions:
   contents: read
 jobs:
