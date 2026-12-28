@@ -101,6 +101,22 @@ class GraphSearchTests(unittest.TestCase):
         self.assertEqual(out["totals"]["baseline"]["hits"], 0)
         self.assertEqual(out["totals"]["graph"]["hits"], 1)
 
+    def test_holdout_excludes_transitive_callers_across_type_and_body_edges(self):
+        row = json.loads(fixture())
+        row["decls"].extend([
+            decl("alphaTargetDirectLeak", ["heldTarget"]),
+            decl("alphaTargetIndirectLeak", type_uses=["alphaTargetDirectLeak"]),
+            decl("alphaTargetCycleLeak", ["alphaTargetIndirectLeak", "alphaTargetCycleLeak"]),
+        ])
+        g = load_export(json.dumps(row))
+        out = benchmark(g, REPO, HEAD, [{"target": "heldTarget", "goal": "alpha target"}],
+                        k=4, seed_count=1, hops=2, node_budget=8, edge_budget=20)
+        leaks = {"alphaTargetDirectLeak", "alphaTargetIndirectLeak", "alphaTargetCycleLeak"}
+        self.assertEqual(set(out["excludedCallers"]), leaks)
+        self.assertEqual(out["cases"][0]["truth"], ["C"])
+        for lane in ("baseline", "graph"):
+            self.assertFalse(leaks & set(out["cases"][0][lane]["retrieved"]))
+
     def test_malformed_and_opaque(self):
         row = json.loads(fixture())
         row["decls"][0].pop("bodyUses")
