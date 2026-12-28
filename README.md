@@ -46,3 +46,5 @@ The [Dot research setup](DOT-RESEARCH-SETUP.md) includes copyable frontier/wild-
 [Reachable rails](references/reachable-rail.md) connects cancellation, quantization and error contracts.
 
 - [Crossed choices](references/crossed-bids.md) compares all optimal quantities after a unit price cut.
+
+[Joint windows](references/joint-windows.md) keeps shared samples consistent through repeated clipping and rounding.
