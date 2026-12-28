@@ -1,6 +1,8 @@
 # Snowball
 
-Starting rolling upstream. A portable workflow for contributors and their research agents: **build what cannot be ignored because it is correct, useful, easy to inspect, and wanted.**
+Snowball helps contributors and their research agents find useful work, check the evidence and prepare a change for upstream review.
+
+[Start contributing](CONTRIBUTING.md) with a hand calculation, check whether someone already owns the work, or reproduce a result for review.
 
 - [Snowball skill](SKILL.md): reusable instructions for contributor triage, choosing mathematical attacks, reciprocal review, and upstream landing.
 - [Verification and landing gates](references/verification.md): a portable exact-head receipt and review checklist.
