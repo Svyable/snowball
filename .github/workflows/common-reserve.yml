@@ -1,10 +1,10 @@
 name: Check common reserve example
 on:
   pull_request:
-    paths: ['references/corridor.md', 'examples/corridor.py', 'references/common-reserve.md', 'examples/common-reserve.py', '.github/workflows/common-reserve.yml']
+    paths: ['references/grid-cuts.md', 'examples/grid-cuts.py', 'references/corridor.md', 'examples/corridor.py', 'references/common-reserve.md', 'examples/common-reserve.py', '.github/workflows/common-reserve.yml']
   push:
     branches: [main]
-    paths: ['references/corridor.md', 'examples/corridor.py', 'references/common-reserve.md', 'examples/common-reserve.py', '.github/workflows/common-reserve.yml']
+    paths: ['references/grid-cuts.md', 'examples/grid-cuts.py', 'references/corridor.md', 'examples/corridor.py', 'references/common-reserve.md', 'examples/common-reserve.py', '.github/workflows/common-reserve.yml']
 permissions:
   contents: read
 jobs:
@@ -17,3 +17,4 @@ jobs:
           persist-credentials: false
       - run: python3 examples/common-reserve.py
       - run: python3 examples/corridor.py
+      - run: python3 examples/grid-cuts.py
