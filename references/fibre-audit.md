@@ -1,0 +1,20 @@
+# Auditing a report that averages away loss
+
+Start with one decision a statistic can change. Suppose a cooperative uses a pooled yield report to estimate how much grain falls short of a fixed target. A mean preserves signed totals. It can discard the entire expected shortfall.
+
+## Reproduce the discrepancy
+
+Use two harvests of 0 and 4 with weight one half each and target 2. True downside is 1. The common report has mean 2 and reports zero downside. Split the report by whether each harvest is strictly below target. The two reports now recover 1.
+
+For each public label b, accumulate gross weighted deficit D and gross weighted surplus U separately. The pooled charge is max(0,D−U). Its shortfall against D is exactly min(D,U). This computation avoids division, so empty labels and zero-probability labels are harmless. It measures the loss in a statistic. It does not establish that transferable physical grain is lost.
+
+## Check the mechanism before importing code
+
+1. Pin the source and inspect the declaration, its section variables and imports. In [gln, ker_pair](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Probability/SitePartition.lean#L19), pairing reports intersects the two equivalence relations. The [resampling construction](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Probability/FibreResampling.lean) operates within fibres. These are design ideas for this application.
+2. Search for the operation in the target library. Mathlib generates the additive theorem Finset.sum_fiberwise from [prod_fiberwise](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L282). Searching only for literal theorem names misses this dependency.
+3. Reuse the destination statistic. [AgriLib A053](https://github.com/Svyable/AgriLib/blob/c06aae5b3f1458f086483887fc88c982abc79173/AgriLib/DownsideReport.lean) uses AgriLib.Risk.downsideExposure and arbitrary finite labels. This is an independent proof. The donor is Apache-2.0 and the new code is 0BSD.
+4. Separate hypotheses by conclusion. The algebraic gap works for signed weights. A single below-target outcome with weight −1 breaks the nonnegative ordering. Zero exposure tests only positive-weight scenarios.
+5. Vary the quantifier. For three distinct yields 0, 2, 4 with positive weights and a constant original report, any fixed binary partition merges two distinct values. Choose a target strictly between those values. The merged cell hides a positive amount. One target-dependent bit is enough for each target.
+6. Record the changed source blobs, a warning-fatal build, replay, named axiom output and CI at the same commit. Keep proof acceptance separate from the inspiration link and from any later merge.
+
+The next useful experiment is to charge for refining only k labels. With equal costs and a fixed target, each label's recoverable value is min(D,U). The proposed top-k rule needs its own exchange proof. If costs vary, a plain ranking of gains can fail.
