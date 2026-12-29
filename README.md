@@ -54,3 +54,5 @@ The [Dot research setup](DOT-RESEARCH-SETUP.md) includes copyable frontier/wild-
 [Joint windows](references/joint-windows.md) keeps shared samples consistent through repeated clipping and rounding.
 
 [Window dynamic programming](references/window-dp.md) merges equivalent histories and reconstructs attaining inputs.
+
+[Minimal response layers](references/minimal-windows.md) distinguishes histories by ordered continuation behavior.
