@@ -1,0 +1,14 @@
+name: Check timing option certificate
+on:
+  push:
+    paths: ['references/timing-option.md','tests/timing_option.py','.github/workflows/timing-option.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 tests/timing_option.py
