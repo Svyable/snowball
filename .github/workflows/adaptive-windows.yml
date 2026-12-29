@@ -1,0 +1,21 @@
+name: Adaptive window examples
+on:
+  pull_request:
+    paths: ['references/adaptive-windows.md', 'tests/adaptive_windows.py', 'tests/online_windows.py', '.github/workflows/adaptive-windows.yml']
+  push:
+    branches: [main]
+    paths: ['references/adaptive-windows.md', 'tests/adaptive_windows.py', 'tests/online_windows.py', '.github/workflows/adaptive-windows.yml']
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          python3 tests/adaptive_windows.py

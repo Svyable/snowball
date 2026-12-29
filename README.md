@@ -61,3 +61,5 @@ The [Dot research setup](DOT-RESEARCH-SETUP.md) includes copyable frontier/wild-
 [Timing option](references/timing-option.md) prices a signal using capacity left after decoding.
 
 [Online peak pruning](references/online-windows.md) keeps a real witness while skipping dominated continuations.
+
+[Adaptive pruning](references/adaptive-windows.md) tightens bounds with replayed feasible candidates.
