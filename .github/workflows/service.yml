@@ -1,0 +1,14 @@
+name: Verify common service
+on:
+  push:
+    paths: ['references/service-budget.md','tests/service.py','.github/workflows/service.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 tests/service.py

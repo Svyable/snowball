@@ -26,6 +26,7 @@ Snowball helps contributors and their research agents find useful work, check th
 
 - [Two-region reserve](references/corridor.md) shows when maxima from different outages must be added.
 
+- [Common service under a budget](references/service-budget.md) combines cuts into a reusable spending certificate.
 - [Line expiry](references/line-expiry.md) separates cuts by exposure to price a reinforcement.
 - [Directed grid cuts](references/grid-cuts.md) turns transshipment into a siting test and certifies optimal cost with cut prices.
 
