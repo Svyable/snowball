@@ -26,3 +26,9 @@ Write down the order of decisions before optimizing a report. If tomorrow's targ
 To audit another encoding, group positive-weight scenarios by label and look for two different clipped values. Their midpoint is an allowed target with strictly positive cancellation. Testing only a and b misses the failure for yields 0 and 4 on [0,4]. At a = b use the strict straddle test instead. Count labels on support separately from total alphabet capacity and keep the weighted totals needed by the pooled estimator.
 
 For a finite menu, do not replace the menu by its convex hull. With yields 0,2,4 and targets 1,2, the label classes {0} and {2,4} suffice. The next test is whether a greedy grouping of sorted yields is optimal for every finite menu.
+
+## Audit the order of choices
+
+Freeze the report before varying either the distribution or the decision threshold. [AgriLib.Risk.report_spread_iff](https://github.com/Svyable/AgriLib/blob/513ea93e4a279fbca2b6036d8bca17eb53d57dc7/AgriLib/ReportSpread.lean) converts a universal error budget into a pair test. For every label check that its largest and smallest yields differ by at most four times the allowed error per unit mass. Empty labels impose no condition. For a violating pair, assign equal mass to just those scenarios and use their midpoint. This produces a concrete failed query.
+
+For a proof of the upper bound, take the distances a and b from an interior target to the bottom and top of one label. Deficit D and surplus U obey bD + aU ≤ ab times cell mass. Combine this with 4ab ≤ (a+b)² and sum. Outside the range the cell loses zero. Keep both quantifiers in the regression. A fixed distribution may give zero weight to the extremes, and a fixed target may miss every loss.
