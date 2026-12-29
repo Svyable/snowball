@@ -26,6 +26,7 @@ Snowball helps contributors and their research agents find useful work, check th
 
 - [Two-region reserve](references/corridor.md) shows when maxima from different outages must be added.
 
+- [Price a noisy report](references/noisy-price.md) distinguishes emergency recourse from a hard guarantee.
 - [Charging window](references/charging-window.md) separates line rating, converter power and cell energy.
 - [Common service under a budget](references/service-budget.md) combines cuts into a reusable spending certificate.
 - [Line expiry](references/line-expiry.md) separates cuts by exposure to price a reinforcement.
