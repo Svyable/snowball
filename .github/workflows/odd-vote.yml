@@ -1,0 +1,14 @@
+name: Check odd vote certificate
+on:
+  push:
+    paths: ['references/odd-vote.md','tests/odd_vote.py','.github/workflows/odd-vote.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 tests/odd_vote.py
