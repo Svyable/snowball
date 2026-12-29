@@ -29,6 +29,7 @@ Snowball helps contributors and their research agents find useful work, check th
 
 - [Odd votes](references/odd-vote.md) certifies a worst-case vote with a quadratic and an attaining distribution.
 - [Price a noisy report](references/noisy-price.md) distinguishes emergency recourse from a hard guarantee.
+- [Tail Risk Desk](references/robust-tail.md) prices a warning under scenario probability caps. [Open the desk](https://svyable.github.io/lightcone/libs/field/TailRiskDesk.html).
 - [Charging window](references/charging-window.md) separates line rating, converter power and cell energy.
 - [Common service under a budget](references/service-budget.md) combines cuts into a reusable spending certificate.
 - [Line expiry](references/line-expiry.md) separates cuts by exposure to price a reinforcement.

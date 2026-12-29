@@ -1,0 +1,20 @@
+name: Tail risk comparison
+on:
+  pull_request:
+    paths: ['**/*ailRiskDesk*', '**/*tail-risk*', '**/*robust_tail*', '**/*robust-tail*']
+  push:
+    branches: [main]
+    paths: ['**/*ailRiskDesk*', '**/*tail-risk*', '**/*robust_tail*', '**/*robust-tail*']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          python3 tests/robust_tail.py
