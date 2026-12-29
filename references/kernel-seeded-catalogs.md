@@ -44,3 +44,14 @@ A successful source scan can be missing the actual declaration, a definition can
 The initial application is three public research libraries (AgriLib, WaveLib, EnergyLib): 100 model definitions and 100 *proposed* follow-up tasks per library, each initially compiled and independently replayed on a pinned draft head. Subsequent self-review caught task hypotheses that needed correction, demonstrating why throughput cannot substitute for semantic review. No claim that 300 proof tasks were solved, that any mathematical novelty was established, or that any library has already been adopted by others.
 
 [Lightcone Lib ecosystem](https://svyable.github.io/lightcone/libs/) · [Verification gates](verification.md) · [Tactic distillation](tactic-distillation.md).
+
+## Freeze at the midpoint, not at the quota
+
+For a cohort of 100 cross-domain proof candidates, use stable numbered claims and one active owner per claim. At 50 verified mechanisms, freeze new starts for a review of the first half. Recover failed or interrupted candidates rather than silently swapping in easy duplicates.
+
+- Reconcile the claim ledger against exact public source pins, actual checkout assertions, build and named axiom reports, and independent replay. Separate hosted scoped verification, local verification and local-unpublished work; record missing receipts rather than implying remote reproducibility.
+- Check that a workflow-only head actually checks out the pinned source. Never substitute a documentation or workflow commit for its proof artifact. Preserve the native source, dependency and license attribution.
+- Compare candidates with existing upstream declarations, design issues and live PRs, then classify current native dependency readiness. Prioritize the smallest reusable proof interface with a concrete client or maintainer demand, rather than the largest theorem count. A missing prerequisite gives a hold, not permission to duplicate a library.
+- Publish an auditable shortlist and a clear record of what was rejected, held or needs rechecking. Resume the second half only after the review is recorded; carry the scope and evidence rules forward. Fifty verified mechanisms are not fifty merged PRs, nor proof of novelty.
+
+[Worked 50/100 midpoint review](https://github.com/Svyable/lightcone/blob/d1fcf6ae415c41b196bc2aa227ee2284d17c8f20/docs/elements/molecules/midpoint-review.md) · [Evidence catalog](https://svyable.github.io/lightcone/elements/molecules/).
