@@ -1,0 +1,31 @@
+name: Conjecture Lab
+on:
+  push:
+    paths:
+      - 'references/conjecture-lab.md'
+      - 'scripts/*warning*.py'
+      - '.github/workflows/conjecture-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_warning_lab.py
+      - uses: actions/checkout@v6
+        with:
+          repository: Svyable/500
+          ref: 16adaea9ee70d800fc74a96af808a634c7ae0fbf
+          path: atlas
+          persist-credentials: false
+          sparse-checkout: novel/warning-menu
+      - name: Reproduce matched menus and check the block family
+        working-directory: atlas/novel/warning-menu
+        run: |
+          python3 verify_seven.py
+          python3 family.py

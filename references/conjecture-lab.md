@@ -30,7 +30,7 @@ The script checks the aligned summaries and enumerates every single-option
 outage vector. Keeping only the first representative of a group can miss
 other witnesses. An unsuccessful run settles nothing.
 
-## Next experiments
+## W4 and W5 results
 
 These are project questions. A literature search and a priority assessment
 remain separate tasks.
@@ -39,12 +39,21 @@ remain separate tasks.
 of plans, every labelled pair distance and each site's option frequencies
 fixed between menus. Allow any finite alphabet with at least two options
 and exactly one unavailable option per site. Maximize the absolute difference
-between the two worst losses divided by the positive site count. The pilot
-gives 1/4. A decisive negative answer needs a general upper bound.
-A positive answer needs two menus and certified costs.
+between the two worst losses divided by the positive site count. **Yes.** A [seven-site construction](https://github.com/Svyable/500/tree/16adaea9ee70d800fc74a96af808a634c7ae0fbf/novel/warning-menu) with 25 distinct
+plans per menu preserves all 28 labelled counts and 300 distances.
+The exact worst losses are 4 and 2. This gives 2/7, or 28.57%.
+See Warning.Seven.breakQuarter and Warning.Seven.distinct.
+
+The new ingredient is one flag shared across two blocks. It offsets
+the loss of an exceptional block for one menu. In the other menu
+the dispatcher can avoid the flag or absorb it with a saving elsewhere.
+
+The general construction in frontier.md gives k/(3k+1) on a fixed
+four-symbol alphabet for every k ≥ 2. That part is a hand proof.
+The supremum is at least one third. Its exact value is open.
 
 **W5. How small can a witness be when every undamaged plan must pass?**
-Here is a proposed sharp bound with a hand proof, pending Lean verification.
+The sharp bound is proved in Warning.Witness.upper and Warning.Witness.sharp.
 For p ≥ 2 plans, allow up to d options down at each site, with 1 ≤ d < p.
 Any failure of live comparison already occurs on at most ⌈(p−1)/d⌉ sites.
 
@@ -60,8 +69,23 @@ uses p distinct options and the new menu merges only the same two plans.
 At one site hit that pair and d−1 more plans. Allocate the remaining
 plans to the other sites. Every smaller restriction can hit at most
 d times its site count plus one distinct plans, so at least one plan
-is always undamaged. Formalize both directions, then investigate how
-the bound changes when failures share a global budget.
+is always undamaged. The statement requires independent site budgets.
+
+## Reproduce and extend
+
+In the [pinned Atlas directory](https://github.com/Svyable/500/tree/16adaea9ee70d800fc74a96af808a634c7ae0fbf/novel/warning-menu), run `sh frontier.sh`
+for the Lean checks and both independent Python experiments. The
+Snowball workflow checks the pilot and the pinned examples. It also
+enumerates the smallest all-plan attacks for the W5 sharpness family.
+
+**W6.** Can the normalized gap exceed one third with four symbols
+and distinct plans? Preserve labelled counts and all pair distances.
+The existing family approaches one third from below.
+
+**W7.** If all sites share a single outage budget in addition to their
+local caps, what is the sharp witness size? First identify the smallest
+case where the old responses can match each site separately but cannot
+match them together.
 
 ## Submit the next experiment
 
