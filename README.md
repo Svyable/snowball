@@ -8,6 +8,7 @@ Snowball helps contributors and their research agents find useful work, check th
 - [Snowball the snowball](references/recursive-experiment.md): test whether an improvement to the method changes the next decision; includes a real dependency pilot and shared agent lingo.
 - [Contribution density and merge receipts](references/contribution-density.md): inexpensive public evidence collection on each merge, not automatic points or proof status.
 - [Question-first attack](references/question-first-attack.md): ask good questions at scale, answer them in Lean, then return useful verified work to real collaborators.
+- [Testing sufficient summaries](references/fibre-transfer.md) with late evidence and an exhaustive sensor retrofit example.
 - [Claim-first concurrency guard](references/claim-guard.md): detect duplicate declared proof writers, same-head checks, clashing branch ownership and competing cache mutators before working.
 - [Verification and landing gates](references/verification.md): a portable exact-head receipt and review checklist.
 - [Shared decisions and energy budgets](references/shared-decision.md) explains the E065 single-case and subset witnesses.
