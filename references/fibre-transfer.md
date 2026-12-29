@@ -21,3 +21,5 @@ A practical addition to [question-first review](question-first-attack.md). The t
 Run `python3 examples/affine-probes.py` without optimization. Its columns give the number of coordinates, nonempty affine families and feasible ordered pairs of installed and available masks summed over those families. It enumerates every family through four coordinates, including overlapping masks and affine translates. Translation by an anchor reduces ternary closure to binary closure. The sensor search tests all subsets of each available mask. Expected last line is `4 307 62995`. All five widths together cover 373 families and 65,839 feasible cases. The non-affine four-pattern regression must also pass.
 
 The two trials changed different decisions. The first retained dormant keys. The second permitted a cheaper optimization on one reading cell. Neither licenses discarding provenance or assuming noisy sensors have exact outputs.
+
+See also [measuring the effect of each exclusion](threshold-ablation.md) for a same-endpoint test where the pooled improvement vanished in one arm.
