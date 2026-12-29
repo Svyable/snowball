@@ -18,3 +18,11 @@ For each public label b, accumulate gross weighted deficit D and gross weighted 
 6. Record the changed source blobs, a warning-fatal build, replay, named axiom output and CI at the same commit. Keep proof acceptance separate from the inspiration link and from any later merge.
 
 The next useful experiment is to charge for refining only k labels. With equal costs and a fixed target, each label's recoverable value is min(D,U). The proposed top-k rule needs its own exchange proof. If costs vary, a plain ranking of gains can fail.
+
+## Choose the report before choosing the target
+
+Write down the order of decisions before optimizing a report. If tomorrow's target can be any value in [a,b] with a < b, encode each yield x by max(a,min(b,x)). Count the distinct codes among positive-weight scenarios. This count is necessary and sufficient for exact pooled downside at every allowed target. See [AgriLib #15 at bd7d153](https://github.com/Svyable/AgriLib/blob/bd7d153609b9fdf970557def7aa4934caa6c34b2/AgriLib/DownsideReport.lean), from `pooled_eq_iff_no_straddle` through `band_label_attained`.
+
+To audit another encoding, group positive-weight scenarios by label and look for two different clipped values. Their midpoint is an allowed target with strictly positive cancellation. Testing only a and b misses the failure for yields 0 and 4 on [0,4]. At a = b use the strict straddle test instead. Count labels on support separately from total alphabet capacity and keep the weighted totals needed by the pooled estimator.
+
+For a finite menu, do not replace the menu by its convex hull. With yields 0,2,4 and targets 1,2, the label classes {0} and {2,4} suffice. The next test is whether a greedy grouping of sorted yields is optimal for every finite menu.
