@@ -43,10 +43,11 @@ def search(ops):
 
 maps = [lambda a,b:max(-1,min(1,a+b)), lambda a,b:a-b,
         lambda a,b:int(a>=b), lambda a,b:a*b]
-count = 0
-for depth in range(1,6):
-    for ops in product(maps, repeat=depth):
-        w = search(ops)
-        assert direct(w,ops)==max(direct(x,ops) for x in product(alphabet,repeat=depth+1))
-        count += 1
-print(count, "online witnesses matched exhaustive maxima")
+if __name__ == "__main__":
+    count = 0
+    for depth in range(1,6):
+        for ops in product(maps, repeat=depth):
+            w = search(ops)
+            assert direct(w,ops)==max(direct(x,ops) for x in product(alphabet,repeat=depth+1))
+            count += 1
+    print(count, "online witnesses matched exhaustive maxima")
