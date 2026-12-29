@@ -56,3 +56,5 @@ The [Dot research setup](DOT-RESEARCH-SETUP.md) includes copyable frontier/wild-
 [Window dynamic programming](references/window-dp.md) merges equivalent histories and reconstructs attaining inputs.
 
 [Minimal response layers](references/minimal-windows.md) distinguishes histories by ordered continuation behavior.
+
+[Timing option](references/timing-option.md) prices a signal using capacity left after decoding.
