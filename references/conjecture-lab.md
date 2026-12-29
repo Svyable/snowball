@@ -39,7 +39,7 @@ remain separate tasks.
 of plans, every labelled pair distance and each site's option frequencies
 fixed between menus. Allow any finite alphabet with at least two options
 and exactly one unavailable option per site. Maximize the absolute difference
-between the two worst losses divided by the positive site count. **Yes.** A [seven-site construction](https://github.com/Svyable/500/tree/16adaea9ee70d800fc74a96af808a634c7ae0fbf/novel/warning-menu) with 25 distinct
+between the two worst losses divided by the positive site count. **Yes.** A [seven-site construction](https://github.com/Svyable/500/tree/79890b595f65f4afe38e80e72be958bef2dabe7c/novel/warning-menu) with 25 distinct
 plans per menu preserves all 28 labelled counts and 300 distances.
 The exact worst losses are 4 and 2. This gives 2/7, or 28.57%.
 See Warning.Seven.breakQuarter and Warning.Seven.distinct.
@@ -48,9 +48,28 @@ The new ingredient is one flag shared across two blocks. It offsets
 the loss of an exceptional block for one menu. In the other menu
 the dispatcher can avoid the flag or absorb it with a saving elsewhere.
 
-The general construction in frontier.md gives k/(3k+1) on a fixed
-four-symbol alphabet for every k ≥ 2. That part is a hand proof.
-The supremum is at least one third. Its exact value is open.
+[Family.lean](https://github.com/Svyable/500/blob/79890b595f65f4afe38e80e72be958bef2dabe7c/novel/warning-menu/Family.lean)
+proves that for every positive k, two menus on 3k+1 sites have exact
+losses 2k and k. Both use four symbols and contain distinct plans.
+Each site has its own pairing of the labels preserving its values.
+The pairing may differ across sites, which is why the joint loss can
+change. The normalized gap crosses every rational threshold below 1/3.
+A separate agreement argument bounds every such gap by 1/2.
+
+### A test for proposed W6 proofs
+
+[Moments.lean](https://github.com/Svyable/500/blob/79890b595f65f4afe38e80e72be958bef2dabe7c/novel/warning-menu/Moments.lean)
+shows why a fixed rational mixture cannot certify a gap above 3/16.
+If the worse menu forces at least *a* failed sites, some attack taken from the other
+menu's own rows forces at least a−3n/16 expected losses against the
+mixture. Only the labelled distance matrix is needed for this argument.
+
+For example, the seven-site dispatcher observing the outage can always
+limit losses to 2 in menu B. Committing to the uniform distribution
+before observation lets an adversary force 82/25 expected losses by
+using a row of B. This is an example for one mixture. The Lean proof
+covers every rational mixture. For a larger W6 gap, exploit the ability
+to switch plans after the outage is known.
 
 **W5. How small can a witness be when every undamaged plan must pass?**
 The sharp bound is proved in Warning.Witness.upper and Warning.Witness.sharp.
@@ -73,7 +92,7 @@ is always undamaged. The statement requires independent site budgets.
 
 ## Reproduce and extend
 
-In the [pinned Atlas directory](https://github.com/Svyable/500/tree/16adaea9ee70d800fc74a96af808a634c7ae0fbf/novel/warning-menu), run `sh frontier.sh`
+In the [pinned Atlas directory](https://github.com/Svyable/500/tree/79890b595f65f4afe38e80e72be958bef2dabe7c/novel/warning-menu), run `sh frontier.sh`
 for the Lean checks and both independent Python experiments. The
 Snowball workflow checks the pilot and the pinned examples. It also
 enumerates the smallest all-plan attacks for the W5 sharpness family.

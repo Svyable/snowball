@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: Svyable/500
-          ref: 16adaea9ee70d800fc74a96af808a634c7ae0fbf
+          ref: 79890b595f65f4afe38e80e72be958bef2dabe7c
           path: atlas
           persist-credentials: false
           sparse-checkout: novel/warning-menu
@@ -29,3 +29,5 @@ jobs:
         run: |
           python3 verify_seven.py
           python3 family.py
+      - name: Test small mixtures independently
+        run: PYTHONPATH=atlas/novel/warning-menu python3 scripts/check_warning_moments.py
