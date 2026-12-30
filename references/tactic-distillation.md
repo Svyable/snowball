@@ -33,6 +33,10 @@ retire_if: <overlap, counterexample, disproved hypothesis, or better mechanism>
 
 Allowed evidence levels: candidate → written argument → native checked → independently replayed → actual checked client → independent adoption. These describe specific claims and do not automatically imply review/merge. In particular, a scout suggestion starts as a candidate, a failed tactic is not false mathematics, and a source's published claim is not our independent proof.
 
+## Braid Attack
+
+Use the [Braid Attack](braid-attack.md) when two distinct mechanisms have a shared typed crossing. Retain a bridge only if the joint result changes a specific target, and distinguish a candidate crossing from a verified adapter and real independent adoption.
+
 ## Reverse Dependency Hunt
 
 Use [Reverse Dependency Hunt](reverse-dependency-hunt.md) to invert the distillation loop: start from an existing donor contract and seek an actual independent consumer. Distinguish proposed, adapter-checked, independently adopted, and upstream accepted edges. The #1168 → #1218 documented reuse is the motivating case.

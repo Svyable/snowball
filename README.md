@@ -15,6 +15,7 @@ Snowball helps contributors and their research agents find useful work, check th
 - [Graph-guided proof-search experiment](references/graph-search.md): bridge compiled Lean dependencies to mathematical tactics, with a matched baseline and leakage controls.
 
 - [Quantized endpoints](references/quantized-endpoints.md) shows when one rail determines the peak after rounding and signed gain.
+- [Braid Attack](references/braid-attack.md): compose independent mathematical mechanisms at a typed shared interface; certify joint rather than merely pairwise consequences.
 - [Reverse Dependency Hunt](references/reverse-dependency-hunt.md): extract one verified mechanism, find the actual missing obligation in another problem, verify an adapter and track independent adoption.
 - [Tactic distillation](references/tactic-distillation.md): convert research discoveries into reusable mechanism cards; retain only evidence-backed transfers.
 
