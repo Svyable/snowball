@@ -33,6 +33,10 @@ retire_if: <overlap, counterexample, disproved hypothesis, or better mechanism>
 
 Allowed evidence levels: candidate → written argument → native checked → independently replayed → actual checked client → independent adoption. These describe specific claims and do not automatically imply review/merge. In particular, a scout suggestion starts as a candidate, a failed tactic is not false mathematics, and a source's published claim is not our independent proof.
 
+## Reverse Dependency Hunt
+
+Use [Reverse Dependency Hunt](reverse-dependency-hunt.md) to invert the distillation loop: start from an existing donor contract and seek an actual independent consumer. Distinguish proposed, adapter-checked, independently adopted, and upstream accepted edges. The #1168 → #1218 documented reuse is the motivating case.
+
 ## Run this as a research loop
 
 On each authorized discovery pass, select at most a few nonduplicative candidates from actual paper/code or existing work. Distill the strongest one only if it changes a concrete next attack. Use graph-guided retrieval to find candidate bridges, and record failure memory scoped to proof context and revision. Send useful differences rather than routine reports. Do not post to third parties, enable workflows, copy private research, or alter approved branches unless separately authorized.
