@@ -66,8 +66,84 @@ A complementary process idea is preparation before a likely next *already author
 
 If a calibrated probability p describes whether a prepared result will actually be useful, and its net success benefit B and discard cost C are positive in the same units, expected net benefit is pB − (1−p)C. It is positive exactly when p > C/(B+C). This is elementary decision arithmetic, not proof of calibration or permission to act. Without calibration, use a small fixed preparation budget and measure held-out usefulness and discarded work; never convert an arbitrary confidence score into authorization. The same champion/challenger gate applies.
 
+## 5. Freeze the judgment before sharing the answer
+
+Process inspiration: phyous's [Research Swarm for Codex](https://gist.github.com/phyous/07cbd9ef667338b65c0da93bfc66a147).
+This is an original addition to the Snowball protocol, not an imported skill.
+It changes how evidence is collected, not the existing authorization or proof gates.
+
+### Two different kinds of independence
+
+An independent initial *plan* is already part of Basin Escape. Add a blind
+*prediction*: before the candidate answer is disclosed, give a fresh reviewer
+only the fixed question card, its immutable premises and a bounded test budget.
+They record an expected pass, fail or unknown, the smallest discriminating input,
+and a reproducible calculation or proposed test. Freeze that short record before
+revealing the candidate. A reviewer who already saw the answer is not blind;
+label that review accurately rather than manufacturing independence.
+
+Assign a second reviewer a different question. For instance, one checks the
+shared witness obstruction while another searches earlier equivalent statements
+or attacks an allegedly necessary hypothesis. Multiple executions of one
+counterexample are useful reproducibility, not multiple distinct objections.
+When conclusions differ, return to the first input or implication at which they
+diverge; resolve that smaller case before expanding the proof.
+
+### Test whether the borrowed mechanism is load-bearing
+
+For an imported donor D, fix the exact target and verified prerequisites.
+Attempt one bounded comparison with D removed from the proposed proof route:
+use the earlier native API or an elementary derivation instead. Inspect actual
+declaration dependencies, not just import statements. Distinguish:
+
+- **Required by this route:** identify the exact proof obligation discharged by D;
+  the bounded alternative did not replace it. This is not a theorem that D is
+  mathematically indispensable.
+- **Conditional:** D is needed only with the stated additional constraints,
+  representation or performance contract.
+- **Replaceable:** a checked, scope-identical alternative removes D.
+- **Inspiration only:** no actual proof use has been established.
+- **Unresolved:** the comparison did not settle the dependency.
+
+Retain the donor credit even if an alternative is available. Do not silently
+replace a reviewed proof, change its hypotheses, or count the replacement as
+another new result. Report actual cost and replay status for both routes.
+
+**Toy discriminator.** Two closed constraints on one rational intercept,
+`a ∈ [0,1]` and `a ∈ [2,3]`, each admit a witness; their intersection does not.
+The obstruction is already certified by `2 > 1` (maximum lower endpoint
+exceeds minimum upper endpoint). A generic separation or optimization theorem
+would be optional for this small instance, not evidence of mathematical
+necessity. Conversely an intercept `a = 1` attains both `[0,1]` and `[1,2]`.
+These are arithmetic controls, not an ablation of an actual Lean dependency.
+
+### One decision record, two proof obligations
+
+The lead maintains one record per claim and exact source, including rejected
+routes. For an optimum or exact bound, record an attaining witness and the
+exclusion of every strictly better admissible alternative separately. For
+example, a feasible candidate at cost 6 neither certifies cost 6 is minimal nor
+refutes a candidate at cost 4. A failed search for cost 4 is not exclusion.
+
+```
+claim / exact head / frozen assumptions / owner
+precommitted prediction / evidence / reviewer exposure
+donor obligation / ablation outcome / actual resource cost
+attainment: pending | checked | inapplicable
+exclusion:  pending | checked | inapplicable
+disagreement / smallest distinguishing case / resolution
+disposition: retire | hold | authorize next bounded gate
+```
+
+Attach the existing [verification receipt](verification.md) separately.
+The lead decides from the checked evidence under the fixed budget, not from
+votes, agreement, or the number of attempts. Stop under the existing Basin
+Escape rules; rejected or unresolved alternatives remain visible without
+inflating the result count. No process proposal is evidence of empirical
+productivity until the matched holdout gate passes.
+
 ## Paste-ready research prompt
 
-> Apply Snowball's Basin Escape Attack to **[exact goal, repo and immutable revision]**. Read the original proposition, native interfaces and active owners first; preserve its quantifiers, assumptions, protected paths and contribution policy. Freeze a bounded total effort and matched per-arm ceilings. Before revealing the coordinator's preferred approach, collect independent initial plans: (1) improve the incumbent's smallest load-bearing step, (2) change representation and prove the transport needed for the exact target, (3) seek a distinct falsifier or fresh certified route. A previous failed search is conditional on its head, context and representation: reactivate only after a specific relevant change, with a new falsifier or acceptance check. Preserve failure receipts. Compare exact checked outcomes, real distinct client uses, resource/time cost and reviewer burden, not PR count or conjecture proximity. No weakening goals, hidden axioms, diagnostic suppression, policy bypass, active-branch overwrite or external posting. Run native exact-head verification and independent fresh kernel replay with named audits for any new proof. Hold unfinished work and return a concise checkpoint: evidence, what actually changed, missing obligation, cost, and the next distinct falsifiable route. If none survives, stop.
+> Apply Snowball's Basin Escape Attack to **[exact goal, repo and immutable revision]**. Read the original proposition, native interfaces and active owners first; preserve its quantifiers, assumptions, protected paths and contribution policy. Freeze a bounded total effort and matched per-arm ceilings. Before revealing the coordinator's preferred approach, collect independent initial plans: (1) improve the incumbent's smallest load-bearing step, (2) change representation and prove the transport needed for the exact target, (3) seek a distinct falsifier or fresh certified route. A previous failed search is conditional on its head, context and representation: reactivate only after a specific relevant change, with a new falsifier or acceptance check. Preserve failure receipts. Freeze a fresh reviewer's prediction before disclosure, test alleged donor necessity against one bounded alternative, and keep attainment and exclusion in one lead-owned decision record. Compare exact checked outcomes, real distinct client uses, resource/time cost and reviewer burden, not PR count or conjecture proximity. No weakening goals, hidden axioms, diagnostic suppression, policy bypass, active-branch overwrite or external posting. Run native exact-head verification and independent fresh kernel replay with named audits for any new proof. Hold unfinished work and return a concise checkpoint: evidence, what actually changed, missing obligation, cost, and the next distinct falsifiable route. If none survives, stop.
 
 Distill genuinely verified reusable transformations into [tactic cards](tactic-distillation.md). The Basin Escape Attack itself is **proposed process guidance** until a matched holdout provides evidence; a useful toy counterexample is not an empirical productivity result.
