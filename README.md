@@ -18,6 +18,7 @@ Snowball helps contributors and their research agents find useful work, check th
 - [Braid Attack](references/braid-attack.md): compose independent mathematical mechanisms at a typed shared interface; certify joint rather than merely pairwise consequences.
 - [Reverse Dependency Hunt](references/reverse-dependency-hunt.md): extract one verified mechanism, find the actual missing obligation in another problem, verify an adapter and track independent adoption.
 - [Tactic distillation](references/tactic-distillation.md): convert research discoveries into reusable mechanism cards; retain only evidence-backed transfers.
+- [Basin Escape Attack](references/basin-escape-attack.md): independent initial hypotheses, representation-changing challengers, scoped failure reactivation and matched proof-quality experiments.
 
 - [Kernel-seeded contributor catalogs](references/kernel-seeded-catalogs.md): scale definitions and open proof tasks without confusing compilation with theorem truth.
 
