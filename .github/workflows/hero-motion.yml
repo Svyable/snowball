@@ -1,0 +1,27 @@
+name: Verify Snowball living hero
+on:
+  pull_request:
+    paths: ['docs/index.html', 'scripts/hero-browser.mjs', '.github/workflows/hero-motion.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/hero-browser.mjs docs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: living-hero-screenshots
+          path: artifacts/
