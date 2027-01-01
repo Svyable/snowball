@@ -1,0 +1,25 @@
+Independent exact audit at donor fa0c3bd05ecaa8fa5ac547928c03e1e67c5d89d1
+January 1, 2027. Python standard library, ordinary and -O output identical.
+One-byte CSV alteration rejected at digest check.
+
+base 10: 973 prime exponents; 4945 entries, 4945 distinct moduli passed metadata
+  exact ordered cover k=4, M=24, cells=13824, survivors=0, drop-one=[72, 90, 93, 120, 120]
+  exact ordered cover k=5, M=5, cells=125, survivors=0, drop-one=[12, 19]
+  exact ordered cover k=7, M=42, cells=74088, survivors=0, drop-one=[69, 48, 30, 87, 27]
+  exact ordered cover k=11, M=22, cells=10648, survivors=0, drop-one=[24, 156, 76]
+  exact ordered cover k=13, M=26, cells=17576, survivors=0, drop-one=[96, 222, 72]
+  exact ordered cover k=17, M=34, cells=39304, survivors=0, drop-one=[48, 171, 90]
+  exact ordered cover k=83, M=7, cells=343, survivors=0, drop-one=[343]
+  exact ordered cover k=1069, M=29, cells=24389, survivors=0, drop-one=[24389]
+  full bounded canonical covers: 5/973 rows, 90851 triples, no survivors (M <= 64)
+base 12: 934 prime exponents; 4752 entries, 4749 distinct moduli passed metadata
+  exact ordered cover k=3, M=18, cells=5832, survivors=0, drop-one=[48, 102, 69, 36, 12]
+  exact ordered cover k=4, M=8, cells=512, survivors=0, drop-one=[12, 12, 12, 12, 12]
+  exact ordered cover k=47, M=7, cells=343, survivors=0, drop-one=[343]
+  exact ordered cover k=353, M=7, cells=343, survivors=0, drop-one=[343]
+  exact ordered cover k=3061, M=13, cells=2197, survivors=0, drop-one=[2197]
+  full bounded canonical covers: 6/934 rows, 30482 triples, no survivors (M <= 64)
+base12 exact rational upper pincer q=7367: rounded upper-expression values theta=0.850122511997, beta1=0.149763628868, beta2=0.145428531056, sum=0.999886140866; exact comparison <1 passed
+base12 exact rational upper pincer q=7369: rounded upper-expression values theta=0.849891765663, beta1=0.149722978953, beta2=0.145389057806, sum=0.999614744616; exact comparison <1 passed
+base10 exact rational upper pincer q=7727: rounded upper-expression values theta=0.751055622982, beta1=0.248652232997, beta2=0.138760323068, dependent=0.000815596690, sum=0.999707855979; exact comparison <1 passed
+Claims limited to metadata, listed small/bounded covers and numerical inequalities; not full theorem.

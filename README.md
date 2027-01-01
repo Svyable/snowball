@@ -39,6 +39,7 @@ A public skill is guidance. It is not a credential or an authorization.
 - [Reverse Dependency Hunt](references/reverse-dependency-hunt.md): take one verified mechanism and find the problem that is missing it.
 - [Conjecture Lab](references/conjecture-lab.md): test decision rules against matched examples, and keep the counterexamples.
 - [Graph-guided proof search](references/graph-search.md): an experiment with a matched baseline and leakage controls.
+- [Modular-torus pincer](references/modular-torus-pincer.md): reduce sparse power equations to sound finite covers and a separate analytic tail.
 
 ### Reusing and sharing
 
