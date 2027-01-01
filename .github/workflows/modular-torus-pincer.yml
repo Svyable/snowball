@@ -1,0 +1,43 @@
+name: Modular torus exact audit
+on:
+  pull_request:
+    paths:
+      - 'references/modular-torus-pincer.md'
+      - 'experiments/modular-torus-pincer/**'
+      - '.github/workflows/modular-torus-pincer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'references/modular-torus-pincer.md'
+      - 'experiments/modular-torus-pincer/**'
+      - '.github/workflows/modular-torus-pincer.yml'
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch immutable mathematical data only
+        run: |
+          set -euxo pipefail
+          root=https://raw.githubusercontent.com/Dr-Logvinovich/solved-number-theory-problems/fa0c3bd05ecaa8fa5ac547928c03e1e67c5d89d1
+          curl -fLsS "$root/03_all_powers_digit_sum_4/witnesses_19_7723_FINAL_973.csv" -o "$RUNNER_TEMP/base10.csv"
+          curl -fLsS "$root/04_duodecimal_all_powers_digit_sum_4/witnesses_B12_7_7351.csv" -o "$RUNNER_TEMP/base12.csv"
+      - name: Replay independent exact tests in both Python modes
+        run: |
+          set -euxo pipefail
+          python3 experiments/modular-torus-pincer/check.py "$RUNNER_TEMP/base10.csv" "$RUNNER_TEMP/base12.csv" > "$RUNNER_TEMP/normal.txt"
+          python3 -O experiments/modular-torus-pincer/check.py "$RUNNER_TEMP/base10.csv" "$RUNNER_TEMP/base12.csv" > "$RUNNER_TEMP/optimized.txt"
+          diff -u "$RUNNER_TEMP/normal.txt" "$RUNNER_TEMP/optimized.txt"
+          cat "$RUNNER_TEMP/normal.txt"
+          cp "$RUNNER_TEMP/base12.csv" "$RUNNER_TEMP/tampered.csv"
+          printf '\n' >> "$RUNNER_TEMP/tampered.csv"
+          if python3 -O experiments/modular-torus-pincer/check.py "$RUNNER_TEMP/base10.csv" "$RUNNER_TEMP/tampered.csv" > "$RUNNER_TEMP/tamper.txt" 2>&1; then
+            echo 'ERROR: altered source accepted'; exit 1
+          fi
+          grep -F 'CSV hash differs' "$RUNNER_TEMP/tamper.txt"
+          git diff --exit-code
