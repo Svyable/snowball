@@ -90,14 +90,16 @@ plans to the other sites. Every smaller restriction can hit at most
 d times its site count plus one distinct plans, so at least one plan
 is always undamaged. The statement requires independent site budgets.
 
-## Reproduce and extend
+## Reproduce the examples
 
 In the [pinned Atlas directory](https://github.com/Svyable/500/tree/a695f79e36e5133116c04ea135286cd7c8bfd18c/novel/warning-menu), run `sh frontier.sh`
 for the Lean checks and the independent Python experiments. The
 Snowball workflow checks the pilot and the pinned examples. It also
 enumerates the smallest all-plan attacks for the W5 sharpness family.
 
-**W6. Yes. The supremum is one half.** On 11 sites, two menus of
+## W6. The sharp gap is one half in the limit
+
+**Can the normalized gap exceed one third? Yes.** On 11 sites, two menus of
 384 distinct plans preserve every site count and labelled distance,
 but their worst losses are 4 and 0. For k blocks they lose 2k and 0 on
 4k+3 sites. The ratio exceeds 1/3 for k ≥ 2 and approaches the upper
@@ -127,11 +129,18 @@ on one of them. This rules out every rational rate below 1/4 on
 arbitrarily large four-symbol instances. The result concerns uniform
 error across menus. Individual reports can admit a tighter forecast.
 
+As a small independent test, `python3 scripts/check_warning_price.py`
+checks all 65,551 nonempty four-symbol menus of lengths zero through two
+with each possible choice of first plan. It computes the actual loss from
+all outages for each menu and checks 524,321 forecasts.
+
 Run `sh scripts/replay_warning_price.sh /path/to/atlas` from Snowball
 with Lean 4.36.0 and the Atlas checkout at `a695f79e36e5133116c04ea135286cd7c8bfd18c`.
 The script checks the new proofs in a temporary copy. It then removes
 only `Warning.Half.half_is_supremum`, rebuilds the donor, and requires
 the unchanged forecast proof to fail at that name.
+
+## Open question
 
 **W7.** If all sites share a single outage budget in addition to their
 local caps, what is the sharp witness size? First identify the smallest

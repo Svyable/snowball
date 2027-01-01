@@ -19,6 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_warning_lab.py
+      - run: python3 -O scripts/check_warning_price.py
       - uses: actions/checkout@v6
         with:
           repository: Svyable/500
