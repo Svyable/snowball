@@ -15,6 +15,7 @@ prepare a change for upstream review. You do not need to know Lean to start.
 | Choose what to work on | [Snowball skill](SKILL.md) |
 | Check that nobody already owns the work | [Claim-first concurrency guard](references/claim-guard.md) |
 | Confirm a proof before asking for review | [Verification and landing gates](references/verification.md) |
+| Turn an explicit model or material observation into a checkable witness, certificate and negative control | [Law-to-certificate discipline](references/law-certificate.md) |
 
 ## Use with any agent
 
