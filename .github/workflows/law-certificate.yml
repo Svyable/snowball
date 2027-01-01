@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: 0BSD
+name: Law-to-certificate structural preflight
+on:
+  pull_request:
+    paths:
+      - 'tools/law-certificate*.mjs'
+      - 'examples/law-certificate.json'
+      - '.github/workflows/law-certificate.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/law-certificate*.mjs'
+      - 'examples/law-certificate.json'
+      - '.github/workflows/law-certificate.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate pinned structural and arithmetic controls
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node --check tools/law-certificate.mjs
+          node --check tools/law-certificate.test.mjs
+          node --unhandled-rejections=strict --throw-deprecation --test tools/law-certificate.test.mjs
+          node --input-type=module --unhandled-rejections=strict -e 'import fs from "node:fs"; import {validateManifest} from "./tools/law-certificate.mjs"; console.log(JSON.stringify(validateManifest(JSON.parse(fs.readFileSync("examples/law-certificate.json","utf8")))))'
