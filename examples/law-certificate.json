@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "standard": "law-certificate",
+  "origin": {
+    "author": "Bohdan Didenko",
+    "repo": "BogdanDidenko/biocore-lean",
+    "revision": "39cb9a5b1a8c5aa6b7e9c015fafda44c023d3eca",
+    "doi": "10.64898/2026.12.27.777006"
+  },
+  "scope": "Selected public historical exact-head observations. Structure and exact small checks only; no automatic proof, scientific truth, credit, or rank elevation.",
+  "examples": [
+    {
+      "id": "cancer-fixed-k",
+      "domain": "oncology-methods",
+      "layer": "core",
+      "inputType": "synthetic",
+      "source": {
+        "repo": "Svyable/CancerLib",
+        "head": "f7f2f89e5de5fad6fe8d6e3b1081d4591a492e68",
+        "base": "45039408a3409952f0d70ce14946ebf3bd5e01c5",
+        "files": [
+          {
+            "path": "CancerLib/FixedK.lean",
+            "blob": "8526141086b839ad5fd59b7b44add67c20d2dcf7"
+          },
+          {
+            "path": "Checks/StratifiedAudit.lean",
+            "blob": "a5df6ae81d4fd6a048526835af74c0ca84992f38"
+          },
+          {
+            "path": "docs/fixed-k.md",
+            "blob": "b5278fdac8d1dafaface828a45109d9eddaa36ff"
+          },
+          {
+            "path": "lean-toolchain",
+            "blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+          },
+          {
+            "path": "Checks/verify.sh",
+            "blob": "16a0808ec2a504a4d87051670913b85e1d15e46a"
+          },
+          {
+            "path": "Checks/stratified.py",
+            "blob": "156d9b33ccd521820d6014dace3dd4d1fd61d2f6"
+          },
+          {
+            "path": "lake-manifest.json",
+            "blob": "aed7031f83e1b8b8293a7345a753270cad427fb6"
+          }
+        ]
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "dependency": {
+        "mode": "stdlib",
+        "pins": []
+      },
+      "claim": "At every feasible fixed stratum count both standardized endpoint constructions exist.",
+      "declarations": [
+        "CancerLib.Stratified.fixed_min",
+        "CancerLib.Stratified.fixed_max"
+      ],
+      "assumptions": [
+        "Natural count carriers; 2 ≤ k ≤ l, h and m positive, k ≤ h+m.",
+        "Table row semantics and positive denominator d; data are parameters."
+      ],
+      "excluded": [
+        "Any claim that real tissue and plasma observations satisfy these hypotheses.",
+        "A clinical assay sensitivity estimate or treatment effect."
+      ],
+      "units": "Counts of observations; standardized ratio dimensionless.",
+      "tolerance": "Exact natural/rational arithmetic; no rounding tolerance.",
+      "certificate": {
+        "kind": "attaining-witness",
+        "description": "Both endpoint existence constructions with Table predicate and positive denominator.",
+        "target": "CancerLib.Stratified.fixed_min / fixed_max"
+      },
+      "control": {
+        "kind": "boundary-enumeration",
+        "description": "Checks/stratified.py compares fixed-count margins and extrema including support boundaries, 445 margin configurations; command normal and -O.",
+        "evidence": "https://github.com/Svyable/CancerLib/actions/runs/53111641110/job/164466700556"
+      },
+      "checks": [],
+      "verification": {
+        "build": {
+          "status": "passed",
+          "head": "f7f2f89e5de5fad6fe8d6e3b1081d4591a492e68",
+          "url": "https://github.com/Svyable/CancerLib/actions/runs/53111641110/job/164466700556",
+          "command": "bash Checks/verify.sh",
+          "scope": "Clean normal + warning-fatal builds"
+        },
+        "audit": {
+          "status": "passed",
+          "head": "f7f2f89e5de5fad6fe8d6e3b1081d4591a492e68",
+          "url": "https://github.com/Svyable/CancerLib/actions/runs/53111641110/job/164466700556",
+          "command": "Checks/StratifiedAudit.lean; Checks/axioms.py",
+          "scope": "Named fixed_min/fixed_max depend on propext, Quot.sound"
+        },
+        "replay": {
+          "status": "passed",
+          "head": "f7f2f89e5de5fad6fe8d6e3b1081d4591a492e68",
+          "url": "https://github.com/Svyable/CancerLib/actions/runs/53111641110/job/164466700556",
+          "command": "lake env leanchecker --fresh CancerLib",
+          "scope": "Fresh library replay in strict temporary build"
+        }
+      },
+      "externalData": null
+    },
+    {
+      "id": "energy-corridor-budget",
+      "domain": "energy",
+      "layer": "application",
+      "inputType": "synthetic",
+      "source": {
+        "repo": "Svyable/EnergyLib",
+        "head": "aca002eaf53b2b29fe4eb8bf3ed42f13e0c93e3c",
+        "base": "4f17d96fac6cdd8892cb7b5f80fba9cc30f077ad",
+        "files": [
+          {
+            "path": "EnergyLib/Planning/JointGrid.lean",
+            "blob": "fa7e848b66461865f074024543eead73b10db428"
+          },
+          {
+            "path": "EnergyLib/Planning/JointOutages.lean",
+            "blob": "67233683c2bbde0b7d81799cd7292ccf93bf66d4"
+          },
+          {
+            "path": "tests/JointPlanningAudit.lean",
+            "blob": "8dfdda7200f62996ed0fcf72a9fe276378c9f693"
+          },
+          {
+            "path": "lean-toolchain",
+            "blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+          },
+          {
+            "path": "lakefile.toml",
+            "blob": "0aac66cf35e86753ed34f921bb24fda8a5e34037"
+          },
+          {
+            "path": ".github/workflows/verify.yml",
+            "blob": "5a1b1293ed627fff827fa4a6093f828af4c1deb1"
+          }
+        ]
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "dependency": {
+        "mode": "pinned-direct",
+        "pins": [
+          {
+            "repo": "leanprover-community/mathlib4",
+            "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          }
+        ]
+      },
+      "claim": "Exact budget feasibility and attained minimum under nonnegative prices for the finite lossy-corridor formulation; synthetic 244/5 example.",
+      "declarations": [
+        "EnergyLib.Planning.Corridor.budget_iff",
+        "EnergyLib.Planning.Corridor.attained_iff",
+        "EnergyLib.Planning.Corridor.Example.outage_minimum"
+      ],
+      "assumptions": [
+        "Finite history-indexed decision model, nonnegative coordinates, explicit local linear storage/transmission constraints.",
+        "Nonnegative plant, battery and line prices for attained_iff; physical tree/range validity must be checked externally."
+      ],
+      "excluded": [
+        "Arbitrary AC grids, unvalidated weather probabilities, integer plant builds, operating costs and degradation not in this source."
+      ],
+      "units": "One-hour slots; ratings and stored energy use model units, price times rating gives synthetic capital cost.",
+      "tolerance": "Exact rational coefficients; no empirical calibration.",
+      "certificate": {
+        "kind": "exact-iff-and-witness",
+        "description": "budget_iff; attained_iff; explicit feasible ratings (10,27/5,8) and forced lower bounds.",
+        "target": "EnergyLib.Planning.Corridor.Example.outage_minimum"
+      },
+      "control": {
+        "kind": "proved-boundary",
+        "description": "forced_ratings excludes any feasible plan below any of the three required ratings for this fixed synthetic history, not all grids.",
+        "evidence": "https://github.com/Svyable/EnergyLib/actions/runs/53189958216/job/164712793665"
+      },
+      "checks": [
+        {
+          "kind": "sum-products",
+          "label": "Synthetic capital cost",
+          "terms": [
+            [
+              "3",
+              "10"
+            ],
+            [
+              "2",
+              "27/5"
+            ],
+            [
+              "1",
+              "8"
+            ]
+          ],
+          "expected": "244/5"
+        }
+      ],
+      "verification": {
+        "build": {
+          "status": "passed",
+          "head": "aca002eaf53b2b29fe4eb8bf3ed42f13e0c93e3c",
+          "url": "https://github.com/Svyable/EnergyLib/actions/runs/53189958216/job/164712793665",
+          "command": "Focused warning-fatal library build",
+          "scope": "Exact source head; focused native gate"
+        },
+        "audit": {
+          "status": "passed",
+          "head": "aca002eaf53b2b29fe4eb8bf3ed42f13e0c93e3c",
+          "url": "https://github.com/Svyable/EnergyLib/actions/runs/53189958216/job/164712793665",
+          "command": "tests/JointPlanningAudit.lean",
+          "scope": "27 named standard-only audits"
+        },
+        "replay": {
+          "status": "passed",
+          "head": "aca002eaf53b2b29fe4eb8bf3ed42f13e0c93e3c",
+          "url": "https://github.com/Svyable/EnergyLib/actions/runs/53189958216/job/164712793665",
+          "command": "lake env leanchecker -v --fresh EnergyLib.Planning.JointOutages",
+          "scope": "Fresh target replay including imported joint-planning dependency closure"
+        }
+      },
+      "externalData": null
+    },
+    {
+      "id": "wave-stable-gain",
+      "domain": "measurements",
+      "layer": "application",
+      "inputType": "synthetic",
+      "source": {
+        "repo": "Svyable/WaveLib",
+        "head": "4cffdd9538cbc55389a8672648222ea7efff58c1",
+        "base": "75233bce58a5c0cfc62afab8d722aebc99c35350",
+        "files": [
+          {
+            "path": "integration/StableGain.lean",
+            "blob": "b69585fe992651c6cba965bbf4f8b0c0da594d89"
+          },
+          {
+            "path": "lean-toolchain",
+            "blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+          },
+          {
+            "path": "lakefile.toml",
+            "blob": "5233d15dbc9643805cde86542ecf46607089641a"
+          },
+          {
+            "path": ".github/workflows/stable-gain.yml",
+            "blob": "0be76e4fda591d44b6d1017be4b1722a0a10f902"
+          }
+        ]
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "dependency": {
+        "mode": "pinned-direct",
+        "pins": [
+          {
+            "repo": "Svyable/matheconlib",
+            "revision": "31a91fc29c959a0a59e892f3e6045fa899cb3ecb"
+          },
+          {
+            "repo": "leanprover-community/mathlib4",
+            "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          }
+        ]
+      },
+      "claim": "Exact existence of globally stable gain estimator; half-weight two-instrument case requires radius at least two.",
+      "declarations": [
+        "WaveLib.StableGain.attainable_iff",
+        "WaveLib.StableGain.half_weight_pair"
+      ],
+      "assumptions": [
+        "Finite nonempty reliability patterns; normalized sample positions; positive and maximal gap; nonnegative error caps, weights and R.",
+        "Unrestricted bad instrument reports; global weighted sensitivity applies on all reports."
+      ],
+      "excluded": [
+        "Calibrated physical instrument data or actual measurement noise distribution; claims of external independent adoption."
+      ],
+      "units": "Gain-scale radii and dimensionless weights as defined by normalized trace model.",
+      "tolerance": "Exact bounded-error model with declared nonnegative radii.",
+      "certificate": {
+        "kind": "exact-iff-and-witness",
+        "description": "Joint witness and joint bound yield pairwise overlap equivalence; two-instrument threshold 2.",
+        "target": "WaveLib.StableGain.half_weight_pair"
+      },
+      "control": {
+        "kind": "proved-boundary",
+        "description": "Radii 1 and 3, each weight 1/2: existence iff R ≥ 2; R < 2 impossible under all declared assumptions.",
+        "evidence": "https://github.com/Svyable/WaveLib/actions/runs/53110173096/job/164462126712"
+      },
+      "checks": [
+        {
+          "kind": "sum-products",
+          "label": "Half-weight radius example",
+          "terms": [
+            [
+              "1/2",
+              "1"
+            ],
+            [
+              "1/2",
+              "3"
+            ]
+          ],
+          "expected": "2"
+        }
+      ],
+      "verification": {
+        "build": {
+          "status": "passed",
+          "head": "4cffdd9538cbc55389a8672648222ea7efff58c1",
+          "url": "https://github.com/Svyable/WaveLib/actions/runs/53110173096/job/164462126712",
+          "command": "Compile native measurement and identification modules then bridge",
+          "scope": "Exact WaveLib head and MEL donor pins checked"
+        },
+        "audit": {
+          "status": "passed",
+          "head": "4cffdd9538cbc55389a8672648222ea7efff58c1",
+          "url": "https://github.com/Svyable/WaveLib/actions/runs/53110173096/job/164462126712",
+          "command": "Named axiom audit of adapter and donor declarations",
+          "scope": "Named standard-only audit observed"
+        },
+        "replay": {
+          "status": "passed",
+          "head": "4cffdd9538cbc55389a8672648222ea7efff58c1",
+          "url": "https://github.com/Svyable/WaveLib/actions/runs/53110173096/job/164462126712",
+          "command": "lake env leanchecker --verbose --fresh integration.StableGain",
+          "scope": "Fresh bridge replay; verified pinned donor import"
+        }
+      },
+      "externalData": null
+    },
+    {
+      "id": "mel-gross-amplification",
+      "domain": "economics",
+      "layer": "application",
+      "inputType": "synthetic",
+      "source": {
+        "repo": "Svyable/matheconlib",
+        "head": "98b918f6f49f4dd6e833f28fe665a3019d60faa0",
+        "base": "46639d8d2c0457e05734100a6a98f89810379b80",
+        "files": [
+          {
+            "path": "MathEconLibExamples/Choice/AssetAmplification.lean",
+            "blob": "ce932b138ac9130d4b591da551c7ccdbecc269de"
+          },
+          {
+            "path": "lean-toolchain",
+            "blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+          },
+          {
+            "path": "MathEconLibExamples/Choice/AssetClearing.lean",
+            "blob": "e4800b2c1deec56797f8bf58950092f1195af8e9"
+          },
+          {
+            "path": "lake-manifest.json",
+            "blob": "47274b816ae86aef78467135b2ccc291721d37e8"
+          },
+          {
+            "path": ".github/workflows/asset-amplification.yml",
+            "blob": "6fee22e6530025b1c1e5754ce6666e3258902483"
+          }
+        ]
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "dependency": {
+        "mode": "pinned-direct",
+        "pins": [
+          {
+            "repo": "leanprover-community/mathlib4",
+            "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          }
+        ]
+      },
+      "claim": "Sharp gross-payment bound across books under continuation-value and attaining-response assumptions; exact synthetic multiplier 7/2.",
+      "declarations": [
+        "MathEconLib.Examples.Choice.InterbankClearing.least_amplification",
+        "MathEconLib.Examples.Choice.InterbankClearing.cross_asset_multiplier"
+      ],
+      "assumptions": [
+        "Finite index, nonnegative settlement coefficients and continuation values; value balance and upper cap, tight positive-price coordinate.",
+        "Nonnegative unit response satisfies actual native clearing equation; marked values use fixed prices."
+      ],
+      "excluded": [
+        "New wealth, investment return, market exchange liquidity or financial advice; independent adoption."
+      ],
+      "units": "Gross repayments and injection at common fixed accounting prices.",
+      "tolerance": "Exact rational model only.",
+      "certificate": {
+        "kind": "attaining-witness",
+        "description": "Values establish upper bound; positive-price unit response proves every valid factor is at least the bound.",
+        "target": "MathEconLib.Examples.Choice.InterbankClearing.cross_asset_multiplier"
+      },
+      "control": {
+        "kind": "donor-removal-and-boundary",
+        "description": "Named donor removal step; actual least factor excludes any smaller factor by unit response.",
+        "evidence": "https://github.com/Svyable/matheconlib/actions/runs/53110163229/job/164462099611"
+      },
+      "checks": [
+        {
+          "kind": "sum-products",
+          "label": "Marked repayment increase",
+          "terms": [
+            [
+              "2",
+              "2"
+            ],
+            [
+              "3",
+              "1"
+            ]
+          ],
+          "expected": "7"
+        },
+        {
+          "kind": "sum-products",
+          "label": "Sharp factor times marked injection",
+          "terms": [
+            [
+              "7/2",
+              "2"
+            ]
+          ],
+          "expected": "7"
+        }
+      ],
+      "verification": {
+        "build": {
+          "status": "passed",
+          "head": "98b918f6f49f4dd6e833f28fe665a3019d60faa0",
+          "url": "https://github.com/Svyable/matheconlib/actions/runs/53110163229/job/164462099611",
+          "command": "Build native clearing example",
+          "scope": "Exact head and donor pin"
+        },
+        "audit": {
+          "status": "passed",
+          "head": "98b918f6f49f4dd6e833f28fe665a3019d60faa0",
+          "url": "https://github.com/Svyable/matheconlib/actions/runs/53110163229/job/164462099611",
+          "command": "Named axioms and donor removal",
+          "scope": "Named standard-only audit observed"
+        },
+        "replay": {
+          "status": "passed",
+          "head": "98b918f6f49f4dd6e833f28fe665a3019d60faa0",
+          "url": "https://github.com/Svyable/matheconlib/actions/runs/53110163229/job/164462099611",
+          "command": "lake env leanchecker -v --fresh MathEconLibExamples.Choice.AssetAmplification; Nanoda",
+          "scope": "Fresh target replay and separate proof-closure check"
+        }
+      },
+      "externalData": null
+    },
+    {
+      "id": "fraud-pdf-extraction",
+      "domain": "research-integrity",
+      "layer": "material",
+      "inputType": "published-extraction",
+      "source": {
+        "repo": "Svyable/FraudLib",
+        "head": "4f2c3a5d1e7656439d671c2a81ce7d63eab8700c",
+        "base": "19bd39f1a751feba07d05b7844975e56af5eb141",
+        "files": [
+          {
+            "path": "evidence/pdf-reuse/PMC9029762.json",
+            "blob": "c518ef5f00e4316c344963029d8b2945a2f5dc09"
+          },
+          {
+            "path": "evidence/pdf-reuse/README.md",
+            "blob": "e85d8f1e75a6c304770796f9589d388213424468"
+          },
+          {
+            "path": "scripts/test_pdf_reuse.py",
+            "blob": "8050a85b2ec2d37bef853d1401e911460ec00074"
+          }
+        ]
+      },
+      "toolchain": null,
+      "dependency": {
+        "mode": "not-applicable",
+        "pins": []
+      },
+      "claim": "Version-pinned published extraction record reports same object and JPEG digest for 1B and 3B, different neighboring control; extraction not independently rerun here.",
+      "declarations": [],
+      "assumptions": [
+        "Archive version PMC9029762.1, recorded PDF and extracted JPEG SHA256, explicit manual panel mapping.",
+        "Identity of stored bytes is not necessarily identity of visible displayed crops; source labeling interpretation separate."
+      ],
+      "excluded": [
+        "Misconduct, intent, source patient, impact on conclusions or population prevalence."
+      ],
+      "units": "Digest equality, 200×199 pixel dimensions; page placements in PDF points.",
+      "tolerance": "Byte identity only; no perceptual matching tolerance.",
+      "certificate": {
+        "kind": "observed-extraction",
+        "description": "Published source receipt has object 121 and identical JPEG SHA256 at both named panels.",
+        "target": "evidence/pdf-reuse/PMC9029762.json"
+      },
+      "control": {
+        "kind": "negative-comparison",
+        "description": "Adjacent panel 2B has different object and digest; source published local extraction and unit test report, not new replay.",
+        "evidence": "https://github.com/Svyable/FraudLib/blob/4f2c3a5d1e7656439d671c2a81ce7d63eab8700c/evidence/pdf-reuse/README.md"
+      },
+      "checks": [
+        {
+          "kind": "digest-equal",
+          "label": "Same recorded image bytes",
+          "left": "ba3813b32c12ae456047d93b23d3c7981b6a51d0fb136a9f1a9f255d6e0b810b",
+          "right": "ba3813b32c12ae456047d93b23d3c7981b6a51d0fb136a9f1a9f255d6e0b810b"
+        },
+        {
+          "kind": "digest-different",
+          "label": "Neighboring control",
+          "left": "ba3813b32c12ae456047d93b23d3c7981b6a51d0fb136a9f1a9f255d6e0b810b",
+          "right": "e9cc969d82dee568c2226ffb7e4a18c8cf25e01f94568ff829f2a86e15e1c853"
+        }
+      ],
+      "verification": {
+        "build": {
+          "status": "not-applicable",
+          "head": null,
+          "url": null,
+          "command": null,
+          "scope": "No Lean theorem is asserted by this empirical record."
+        },
+        "audit": {
+          "status": "not-applicable",
+          "head": null,
+          "url": null,
+          "command": null,
+          "scope": "No Lean theorem is asserted by this empirical record."
+        },
+        "replay": {
+          "status": "not-applicable",
+          "head": null,
+          "url": null,
+          "command": null,
+          "scope": "No Lean theorem is asserted by this empirical record."
+        }
+      },
+      "externalData": {
+        "source": "https://doi.org/10.3390/jcm11082168",
+        "version": "PMC9029762.1",
+        "sha256": "25d091a89906b0248f69d4599291627555397e1370a4d04e119906426d4d35e5",
+        "extraction": "Poppler inventory; exact published SHA256 and manual figure/caption mapping. No PDF or image bytes copied.",
+        "status": "source-receipt-read",
+        "independentReproduction": false,
+        "license": "No redistribution asserted; only digest and provenance references."
+      }
+    }
+  ]
+}
