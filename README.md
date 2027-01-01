@@ -43,6 +43,8 @@ A public skill is guidance. It is not a credential or an authorization.
 
 ### Reusing and sharing
 
+- [Pages acceptance standard](references/pages-acceptance.md): publish static or generated research sites with exact deployment and crawler evidence.
+
 - [Tactic distillation](references/tactic-distillation.md): turn a discovery into a reusable card.
 - [Native cross-library bridges](references/native-cross-library-bridges.md): prove typed adapters between pinned libraries.
 - [Kernel-seeded catalogs](references/kernel-seeded-catalogs.md): grow a task list without confusing "compiles" with "true".
