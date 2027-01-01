@@ -68,3 +68,7 @@ The [Dot research setup](DOT-RESEARCH-SETUP.md) includes copyable frontier/wild-
 [Online peak pruning](references/online-windows.md) keeps a real witness while skipping dominated continuations.
 
 [Adaptive pruning](references/adaptive-windows.md) tightens bounds with replayed feasible candidates.
+
+## License
+
+Original work in this repository is licensed under the [Apache License, Version 2.0](LICENSE). Files that carry their own SPDX header (0BSD or CC0-1.0) keep that license.
