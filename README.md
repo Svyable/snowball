@@ -1,70 +1,91 @@
 # Snowball
 
-Snowball helps contributors and their research agents find useful work, check the evidence and prepare a change for upstream review.
+**Methods for turning a proof or a calculation into a contribution that another project can use.**
 
-[Start contributing](CONTRIBUTING.md) with a hand calculation, check whether someone already owns the work, or reproduce a result for review.
+Snowball helps contributors and their research agents find useful work, check the evidence and
+prepare a change for upstream review. You do not need to know Lean to start.
 
-- [Snowball skill](SKILL.md): reusable instructions for contributor triage, choosing mathematical attacks, reciprocal review, and upstream landing.
-- [Snowball the snowball](references/recursive-experiment.md): test whether an improvement to the method changes the next decision; includes a real dependency pilot and shared agent lingo.
-- [Contribution density and merge receipts](references/contribution-density.md): inexpensive public evidence collection on each merge, not automatic points or proof status.
-- [Conjecture Lab](references/conjecture-lab.md) tests proposed decision rules against matched examples and tracks proofs, counterexamples and open extensions.
-- [Question-first attack](references/question-first-attack.md): ask good questions at scale, answer them in Lean, then return useful verified work to real collaborators.
-- [Claim-first concurrency guard](references/claim-guard.md): detect duplicate declared proof writers, same-head checks, clashing branch ownership and competing cache mutators before working.
-- [Verification and landing gates](references/verification.md): a portable exact-head receipt and review checklist.
-- [Shared decisions and energy budgets](references/shared-decision.md) explains the E065 single-case and subset witnesses.
-- [Graph-guided proof-search experiment](references/graph-search.md): bridge compiled Lean dependencies to mathematical tactics, with a matched baseline and leakage controls.
+[Start contributing](CONTRIBUTING.md) · [Use it with an agent](#use-with-any-agent) · [Worked methods](#worked-methods) · [See it applied](https://svyable.github.io/lightcone/libs/)
 
-- [Quantized endpoints](references/quantized-endpoints.md) shows when one rail determines the peak after rounding and signed gain.
-- [Braid Attack](references/braid-attack.md): compose independent mathematical mechanisms at a typed shared interface; certify joint rather than merely pairwise consequences.
-- [Reverse Dependency Hunt](references/reverse-dependency-hunt.md): extract one verified mechanism, find the actual missing obligation in another problem, verify an adapter and track independent adoption.
-- [Tactic distillation](references/tactic-distillation.md): convert research discoveries into reusable mechanism cards; retain only evidence-backed transfers.
-- [Basin Escape Attack](references/basin-escape-attack.md): independent initial hypotheses, representation-changing challengers, scoped failure reactivation and matched proof-quality experiments.
+## Start here
 
-- [Kernel-seeded contributor catalogs](references/kernel-seeded-catalogs.md): scale definitions and open proof tasks without confusing compilation with theorem truth.
-
-- [Native cross-library bridges](references/native-cross-library-bridges.md): pin compatible donor sources, prove actual typed adapters, replay them and expose scoped no-install practitioner instruments.
-
-- [Attaining a peak bound](references/attaining-signs.md) shows how to choose signed endpoints and handle shared inputs.
-
-- [Minimum common reserve](references/common-reserve.md) derives a shared optimum and its sensitivity from a row-level coverage test (EnergyLib E066).
-
-- [Two-region reserve](references/corridor.md) shows when maxima from different outages must be added.
-
-- [Odd votes](references/odd-vote.md) certifies a worst-case vote with a quadratic and an attaining distribution.
-- [Price a noisy report](references/noisy-price.md) distinguishes emergency recourse from a hard guarantee.
-- [Tail Risk Desk](references/robust-tail.md) prices a warning under scenario probability caps. [Open the desk](https://svyable.github.io/lightcone/libs/field/TailRiskDesk.html).
-- [Repeating window](references/repeating-window.md) reduces a limit on every run of a repeating schedule to two cycles.
-- [Charging window](references/charging-window.md) separates line rating, converter power and cell energy.
-- [Common service under a budget](references/service-budget.md) combines cuts into a reusable spending certificate.
-- [Line expiry](references/line-expiry.md) separates cuts by exposure to price a reinforcement.
-- [Directed grid cuts](references/grid-cuts.md) turns transshipment into a siting test and certifies optimal cost with cut prices.
+| You want to | Read |
+| --- | --- |
+| Make a first contribution with a hand calculation | [Contributing](CONTRIBUTING.md) |
+| Choose what to work on | [Snowball skill](SKILL.md) |
+| Check that nobody already owns the work | [Claim-first concurrency guard](references/claim-guard.md) |
+| Confirm a proof before asking for review | [Verification and landing gates](references/verification.md) |
 
 ## Use with any agent
 
-[Open-library snowball prompt](OPEN-LIBRARY-SNOWBALL.md): claim a distinct native proof seam, verify it, and turn it into a useful practitioner instrument when possible.
+Share this repository and ask:
 
-Share this repository and ask: “Read the Snowball skill, apply it to my authorized project, identify one concrete blocker or reusable bridge, and show me exact verification evidence. Do not post or merge without permission.” Copy the skill and its references into your own skill directory if your agent supports this format. A public skill is workflow guidance, not a credential or an authorization.
+> Read the Snowball skill, apply it to my authorized project, identify one concrete blocker or reusable bridge, and show me exact verification evidence. Do not post or merge without permission.
 
-[Lightcone](https://github.com/Svyable/lightcone) is the evidence-backed research graph; Snowball is the operating procedure for making its verified forward moves. No private user history, tokens or notification settings are included. The proof-search protocol is experimental; no benchmark superiority is claimed.
+If your agent supports skills, copy [SKILL.md](SKILL.md) and [references/](references/) into its skill directory. Other ready-made prompts:
 
-Respect every project's contribution rules and existing source licenses. A green CI badge is neither a human review nor permission to merge.
+- [Open-library prompt](OPEN-LIBRARY-SNOWBALL.md): claim a distinct proof task, verify it, and turn it into a practitioner tool when possible.
+- [Dot research setup](DOT-RESEARCH-SETUP.md): copyable scout, monitor and proof-worker prompts. Start read-only and schedule only what proves useful.
 
-## Start with a ChatGPT Dot
+A public skill is guidance. It is not a credential or an authorization.
 
-The [Dot research setup](DOT-RESEARCH-SETUP.md) includes copyable frontier/wild-source scout, mention/CI monitor, and scoped proof-worker prompts. Start read-only, compare a one-off result, then schedule only useful work. The guide includes a matched-budget refinement loop and the first honest graph-retrieval baseline.
+## Worked methods
 
-[Reachable rails](references/reachable-rail.md) connects cancellation, quantization and error contracts.
+### Finding and proving
 
-- [Crossed choices](references/crossed-bids.md) compares all optimal quantities after a unit price cut.
+- [Question-first attack](references/question-first-attack.md): ask good questions at scale, answer them in Lean, and return the useful ones.
+- [Braid Attack](references/braid-attack.md): combine independent mechanisms at one typed interface.
+- [Basin Escape Attack](references/basin-escape-attack.md): change the representation when every attempt fails the same way.
+- [Reverse Dependency Hunt](references/reverse-dependency-hunt.md): take one verified mechanism and find the problem that is missing it.
+- [Conjecture Lab](references/conjecture-lab.md): test decision rules against matched examples, and keep the counterexamples.
+- [Graph-guided proof search](references/graph-search.md): an experiment with a matched baseline and leakage controls.
 
-[Joint windows](references/joint-windows.md) keeps shared samples consistent through repeated clipping and rounding.
+### Reusing and sharing
 
-[Window dynamic programming](references/window-dp.md) merges equivalent histories and reconstructs attaining inputs.
+- [Tactic distillation](references/tactic-distillation.md): turn a discovery into a reusable card.
+- [Native cross-library bridges](references/native-cross-library-bridges.md): prove typed adapters between pinned libraries.
+- [Kernel-seeded catalogs](references/kernel-seeded-catalogs.md): grow a task list without confusing "compiles" with "true".
+- [Contribution density](references/contribution-density.md): collect public evidence on each merge.
+- [Snowball the snowball](references/recursive-experiment.md): test whether a change to the method changes the next decision.
 
-[Minimal response layers](references/minimal-windows.md) distinguishes histories by ordered continuation behavior.
+### Energy and reserve decisions
 
-[Timing option](references/timing-option.md) prices a signal using capacity left after decoding.
+- [Shared decisions](references/shared-decision.md): one case that settles a choice for all of them (EnergyLib E065).
+- [Minimum common reserve](references/common-reserve.md): a shared optimum and its sensitivity (EnergyLib E066).
+- [Two-region reserve](references/corridor.md): when maxima from different outages must be added.
+- [Common service under a budget](references/service-budget.md): combine cuts into a spending certificate.
+- [Line expiry](references/line-expiry.md): separate cuts by exposure to price a reinforcement.
+- [Directed grid cuts](references/grid-cuts.md): a siting test, with optimal cost certified by cut prices.
+- [Charging window](references/charging-window.md): separate line rating, converter power and cell energy.
+- [Repeating window](references/repeating-window.md): reduce a limit on every run of a schedule to two cycles.
+- [Storage contracts](references/controlled-surplus.md): from a storage constraint to an optimal contract.
 
-[Online peak pruning](references/online-windows.md) keeps a real witness while skipping dominated continuations.
+### Information, prices and risk
 
-[Adaptive pruning](references/adaptive-windows.md) tightens bounds with replayed feasible candidates.
+- [Odd votes](references/odd-vote.md): certify a worst-case vote with a quadratic and a distribution attaining it.
+- [Price a noisy report](references/noisy-price.md): emergency recourse compared with a hard guarantee.
+- [Timing option](references/timing-option.md): price a signal by the capacity left after decoding.
+- [Tail Risk Desk](references/robust-tail.md): price a warning under probability caps. [Open the desk](https://svyable.github.io/lightcone/libs/field/TailRiskDesk.html).
+- [Fractional tails](references/fractional-tail.md): when an event is too coarse.
+- [Crossed choices](references/crossed-bids.md): compare all optimal quantities after a unit price cut.
+- [Averages that hide loss](references/fibre-audit.md): audit a report that averages losses away.
+
+### Signal peaks and windows
+
+- [Attaining a peak bound](references/attaining-signs.md): choose signed endpoints and handle shared inputs.
+- [Quantized endpoints](references/quantized-endpoints.md): when one rail determines the peak after rounding.
+- [Reachable rails](references/reachable-rail.md): cancellation, quantization and error contracts.
+- [Joint windows](references/joint-windows.md): keep shared samples consistent through clipping and rounding.
+- [Window dynamic programming](references/window-dp.md): merge equivalent histories.
+- [Minimal response layers](references/minimal-windows.md): distinguish histories by how they can continue.
+- [Online pruning](references/online-windows.md): keep a real witness while skipping dominated continuations.
+- [Adaptive pruning](references/adaptive-windows.md): tighten bounds with replayed feasible candidates.
+- [Anytime certificates](references/anytime-windows.md): a valid headroom bound whenever you stop.
+
+## Ground rules
+
+Follow each project's contribution rules and existing licenses. A green CI badge is neither a
+human review nor permission to merge. The proof-search protocol is experimental, and no benchmark
+superiority is claimed. This repository contains no private history, tokens or notification settings.
+
+[Lightcone](https://github.com/Svyable/lightcone) is the evidence graph. Snowball is the procedure for acting on it.
