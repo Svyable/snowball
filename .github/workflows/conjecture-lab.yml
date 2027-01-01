@@ -4,6 +4,8 @@ on:
     paths:
       - 'references/conjecture-lab.md'
       - 'scripts/*warning*.py'
+      - 'scripts/replay_warning_price.sh'
+      - 'lean/WarningPrice.lean'
       - '.github/workflows/conjecture-lab.yml'
   workflow_dispatch:
 permissions:
@@ -11,7 +13,7 @@ permissions:
 jobs:
   reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
@@ -20,7 +22,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: Svyable/500
-          ref: 79890b595f65f4afe38e80e72be958bef2dabe7c
+          ref: a695f79e36e5133116c04ea135286cd7c8bfd18c
           path: atlas
           persist-credentials: false
           sparse-checkout: novel/warning-menu
@@ -29,5 +31,15 @@ jobs:
         run: |
           python3 verify_seven.py
           python3 family.py
+          python3 check_half.py
       - name: Test small mixtures independently
         run: PYTHONPATH=atlas/novel/warning-menu python3 scripts/check_warning_moments.py
+      - name: Install the pinned Lean toolchain
+        working-directory: atlas/novel/warning-menu
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Check the optimal forecast and remove its donor
+        run: sh scripts/replay_warning_price.sh atlas

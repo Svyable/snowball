@@ -39,7 +39,7 @@ remain separate tasks.
 of plans, every labelled pair distance and each site's option frequencies
 fixed between menus. Allow any finite alphabet with at least two options
 and exactly one unavailable option per site. Maximize the absolute difference
-between the two worst losses divided by the positive site count. **Yes.** A [seven-site construction](https://github.com/Svyable/500/tree/79890b595f65f4afe38e80e72be958bef2dabe7c/novel/warning-menu) with 25 distinct
+between the two worst losses divided by the positive site count. **Yes.** A [seven-site construction](https://github.com/Svyable/500/tree/a695f79e36e5133116c04ea135286cd7c8bfd18c/novel/warning-menu) with 25 distinct
 plans per menu preserves all 28 labelled counts and 300 distances.
 The exact worst losses are 4 and 2. This gives 2/7, or 28.57%.
 See Warning.Seven.breakQuarter and Warning.Seven.distinct.
@@ -48,7 +48,7 @@ The new ingredient is one flag shared across two blocks. It offsets
 the loss of an exceptional block for one menu. In the other menu
 the dispatcher can avoid the flag or absorb it with a saving elsewhere.
 
-[Family.lean](https://github.com/Svyable/500/blob/79890b595f65f4afe38e80e72be958bef2dabe7c/novel/warning-menu/Family.lean)
+[Family.lean](https://github.com/Svyable/500/blob/a695f79e36e5133116c04ea135286cd7c8bfd18c/novel/warning-menu/Family.lean)
 proves that for every positive k, two menus on 3k+1 sites have exact
 losses 2k and k. Both use four symbols and contain distinct plans.
 Each site has its own pairing of the labels preserving its values.
@@ -56,9 +56,9 @@ The pairing may differ across sites, which is why the joint loss can
 change. The normalized gap crosses every rational threshold below 1/3.
 A separate agreement argument bounds every such gap by 1/2.
 
-### A test for proposed W6 proofs
+### Why dispatch after the outage matters
 
-[Moments.lean](https://github.com/Svyable/500/blob/79890b595f65f4afe38e80e72be958bef2dabe7c/novel/warning-menu/Moments.lean)
+[Moments.lean](https://github.com/Svyable/500/blob/a695f79e36e5133116c04ea135286cd7c8bfd18c/novel/warning-menu/Moments.lean)
 shows why a fixed rational mixture cannot certify a gap above 3/16.
 If the worse menu forces at least *a* failed sites, some attack taken from the other
 menu's own rows forces at least a−3n/16 expected losses against the
@@ -68,8 +68,8 @@ For example, the seven-site dispatcher observing the outage can always
 limit losses to 2 in menu B. Committing to the uniform distribution
 before observation lets an adversary force 82/25 expected losses by
 using a row of B. This is an example for one mixture. The Lean proof
-covers every rational mixture. For a larger W6 gap, exploit the ability
-to switch plans after the outage is known.
+covers every rational mixture. The W6 construction below uses the
+ability to switch plans after the outage is known.
 
 **W5. How small can a witness be when every undamaged plan must pass?**
 The sharp bound is proved in Warning.Witness.upper and Warning.Witness.sharp.
@@ -92,14 +92,46 @@ is always undamaged. The statement requires independent site budgets.
 
 ## Reproduce and extend
 
-In the [pinned Atlas directory](https://github.com/Svyable/500/tree/79890b595f65f4afe38e80e72be958bef2dabe7c/novel/warning-menu), run `sh frontier.sh`
-for the Lean checks and both independent Python experiments. The
+In the [pinned Atlas directory](https://github.com/Svyable/500/tree/a695f79e36e5133116c04ea135286cd7c8bfd18c/novel/warning-menu), run `sh frontier.sh`
+for the Lean checks and the independent Python experiments. The
 Snowball workflow checks the pilot and the pinned examples. It also
 enumerates the smallest all-plan attacks for the W5 sharpness family.
 
-**W6.** Can the normalized gap exceed one third with four symbols
-and distinct plans? Preserve labelled counts and all pair distances.
-The existing family approaches one third from below.
+**W6. Yes. The supremum is one half.** On 11 sites, two menus of
+384 distinct plans preserve every site count and labelled distance,
+but their worst losses are 4 and 0. For k blocks they lose 2k and 0 on
+4k+3 sites. The ratio exceeds 1/3 for k ≥ 2 and approaches the upper
+bound. See [the proof and construction](https://github.com/Svyable/500/blob/a695f79e36e5133116c04ea135286cd7c8bfd18c/novel/warning-menu/frontier.md)
+and the [pinned Lean result](https://github.com/Svyable/500/blob/a695f79e36e5133116c04ea135286cd7c8bfd18c/novel/warning-menu/Half.lean).
+[Atlas CI](https://github.com/Svyable/500/actions/runs/53092724918) checked
+the named axioms, replayed the proof and tested all 4,194,304 outages
+per menu for the 11-site example. Finite attainment of 1/2 remains open.
+
+### How accurately can we forecast the worst loss?
+
+A dispatcher inherits a report containing the roster, all labelled pair
+distances and symbol counts. No plan contents are available. Choose the
+first plan and read just its row of the distance matrix. Let m be n
+minus the largest distance in that row. Report **(n + 3m)/4**.
+
+Attacking the first plan forces at least m matches. Against the first
+plan and a farthest plan, an attack can get at most n+m matches in
+total. The exact worst loss therefore lies in [m, (n+m)/2]. Its midpoint
+has absolute error at most (n−m)/4, hence at most n/4.
+
+[WarningPrice.lean](../lean/WarningPrice.lean) proves the uniform n/4
+guarantee. Even allowing a deterministic nonnegative rational forecast
+that depends on the entire report cannot improve this rate. Both W6
+menus induce the same report and the forecast must miss by at least k
+on one of them. This rules out every rational rate below 1/4 on
+arbitrarily large four-symbol instances. The result concerns uniform
+error across menus. Individual reports can admit a tighter forecast.
+
+Run `sh scripts/replay_warning_price.sh /path/to/atlas` from Snowball
+with Lean 4.36.0 and the Atlas checkout at `a695f79e36e5133116c04ea135286cd7c8bfd18c`.
+The script checks the new proofs in a temporary copy. It then removes
+only `Warning.Half.half_is_supremum`, rebuilds the donor, and requires
+the unchanged forecast proof to fail at that name.
 
 **W7.** If all sites share a single outage budget in addition to their
 local caps, what is the sharp witness size? First identify the smallest
