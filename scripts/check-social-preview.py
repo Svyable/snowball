@@ -98,6 +98,8 @@ def main():
     if args.live:
         image, mime = fetch(IMAGE, True)
         require(mime, "image/jpeg", "public image type")
+        require(image == (root / "assets/snowball-social-v1.jpg").read_bytes(), True,
+                "public JPEG matches the committed asset byte for byte")
     else:
         image = (root / "assets/snowball-social-v1.jpg").read_bytes()
     require(jpeg_dimensions(image), (1200, 630), "JPEG dimensions")
