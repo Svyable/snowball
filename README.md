@@ -1,4 +1,3 @@
-<!-- SPDX-License-Identifier: CC0-1.0 -->
 # Snowball
 
 **Methods for turning a proof or a calculation into a contribution that another project can use.**
@@ -90,8 +89,3 @@ human review nor permission to merge. The proof-search protocol is experimental,
 superiority is claimed. This repository contains no private history, tokens or notification settings.
 
 [Lightcone](https://github.com/Svyable/lightcone) is the evidence graph. Snowball is the procedure for acting on it.
-
-## License
-
-Code is available under [0BSD](LICENSE). Documentation and example data are dedicated under
-[CC0 1.0](CC0-DOCUMENTATION.md). Third-party content keeps its own terms.
