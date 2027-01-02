@@ -8,7 +8,7 @@ const copy=()=>structuredClone(original)
 function candidateFixture(){
  const d=copy(),c=d.claims[1],p=d.claims[0]
  for(const n of c.locator.physical){
-  Object.assign(d.pages[n-1],{status:'REVIEWED',classification:'mixed',review:{reviewer:'synthetic reviewer',at:'2027-01-02T00:00:00Z',summary:'Synthetic fixture only, not an actual page review.'},claimIds:[p.id,c.id]})
+  Object.assign(d.pages[n-1],{status:'REVIEWED',classification:'mixed',review:{reviewer:'synthetic reviewer',mode:'visual-review',at:'2027-01-02T00:00:00Z',summary:'Synthetic fixture only, not an actual page review.'},claimIds:[p.id,c.id]})
  }
  c.locator.confidence=p.locator.confidence='reviewed'
  c.assumptions=[p.id+': explicit null premise']
@@ -19,14 +19,16 @@ function candidateFixture(){
  c.lean=source;c.evidence={build:{...gate,warningFatal:true},audit:{...gate,declaration:'example',axioms:[]},replay:{...gate,fresh:true,module:'Proof'}}
  return d
 }
-test('complete page index is not review or proof',()=>{
+test('all page text dispositions are not full visual review or proof',()=>{
  const v=validatePaperLedger(original)
  assert.equal(v.registeredPages,666);assert.equal(v.expectedPages,666)
+ assert.equal(v.textClassifiedPages,666);assert.equal(v.dispositionedPages,666)
+ assert.equal(v.textClassificationComplete,true)
  assert.equal(v.reviewedPages,0);assert.equal(v.pageReviewComplete,false)
  assert.equal(v.verifiedTheorems,0);assert.equal(v.verifiedConsumers,0)
 })
 test('reject duplicate/missing pages and fake review',()=>{
- for(const edit of [d=>d.pages.pop(),d=>d.pages[1].physical=1,d=>d.pages[0].status='REVIEWED',d=>d.pages[0].classification='blank',d=>d.pages[0].claimIds=['x'],d=>d.edition.pdfSha256='no',d=>d.claims[1].dependencies=['not-real'],d=>d.claims[0].dependencies=[d.claims[1].id]]){
+ for(const edit of [d=>d.pages.pop(),d=>d.pages[1].physical=1,d=>d.pages[0].status='REVIEWED',d=>d.pages[0].classification=null,d=>d.pages[0].review.mode='visual-review',d=>d.pages[0].status='UNREVIEWED',d=>d.pages[0].claimIds=['x'],d=>d.edition.pdfSha256='no',d=>d.edition.textAuditScope.sourceTextSha256='no',d=>d.edition.textAuditScope.physicalPageCount=665,d=>d.claims[1].dependencies=['not-real'],d=>d.claims[0].dependencies=[d.claims[1].id]]){
   const d=copy();edit(d);assert.throws(()=>validatePaperLedger(d))
  }
 })
@@ -41,8 +43,9 @@ test('synthetic proof shape passes only with complete separate receipts',()=>{
 test('reviewed references and blank pages need no fake theorem',()=>{
  const d=copy()
  for(const [i,k] of [[0,'front-matter'],[1,'references'],[2,'blank']]){
-  Object.assign(d.pages[i],{status:'REVIEWED',classification:k,review:{reviewer:'synthetic reviewer',at:'2027-01-02T00:00:00Z',summary:'Synthetic class test'}})
+  Object.assign(d.pages[i],{status:'REVIEWED',classification:k,review:{reviewer:'synthetic reviewer',mode:'visual-review',at:'2027-01-02T00:00:00Z',summary:'Synthetic class test'}})
  }
  assert.equal(validatePaperLedger(d).reviewedPages,3)
+ assert.equal(validatePaperLedger(d).textClassifiedPages,663)
  assert.equal(validatePaperLedger(d).verifiedTheorems,0)
 })

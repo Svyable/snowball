@@ -31,7 +31,7 @@ export function validatePaperLedger(d){
   good(positive(p.physical)&&p.physical<=e.pageCount&&!pages.has(p.physical)&&(p.printedLabel===null||text(p.printedLabel))&&uniq(p.claimIds)&&p.claimIds.every(text),'Missing/duplicate physical page or claim ID')
   pages.set(p.physical,p)
   if(p.status==='UNREVIEWED')good(p.classification===null&&p.review===null&&!p.claimIds.length,'Unreviewed page cannot carry reviewed evidence')
-  else good(p.status==='REVIEWED'&&classes.includes(p.classification)&&p.review&&text(p.review.reviewer)&&date(p.review.at)&&text(p.review.summary),'Reviewed page requires real review and classification')
+  else good(['TEXT_CLASSIFIED','REVIEWED'].includes(p.status)&&classes.includes(p.classification)&&p.review&&p.review.mode===(p.status==='TEXT_CLASSIFIED'?'text-triage':'visual-review')&&text(p.review.reviewer)&&date(p.review.at)&&text(p.review.summary),'Classified page requires explicit evidence level, reviewer, date and classification')
  }
  good(Array.isArray(d.claims),'Missing claim ledger')
  const byId=new Map()
@@ -77,5 +77,10 @@ export function validatePaperLedger(d){
  }
  for(const id of byId.keys())visit(id)
  const reviewed=d.pages.filter(p=>p.status==='REVIEWED').length
- return {registeredPages:pages.size,expectedPages:e.pageCount,reviewedPages:reviewed,pageReviewComplete:reviewed===e.pageCount,claims:byId.size,mathematicalCandidates:d.claims.filter(c=>c.kind==='mathematical').length,verifiedTheorems:d.claims.filter(verified).length,verifiedConsumers:d.claims.filter(c=>c.status==='CONSUMER_VERIFIED').length,scope:'Offline consistency only; no PDF content, proof, CI, or empirical result independently verified.'}
+ const classified=d.pages.filter(p=>p.status==='TEXT_CLASSIFIED').length
+ if(classified){
+  const scope=e.textAuditScope
+  good(scope?.kind==='source-text-classification'&&scope.physicalPageCount===e.pageCount&&digest(scope.sourceTextSha256)&&text(scope.method),'Text classification must identify exact page-count and extracted-text provenance')
+ }
+ return {registeredPages:pages.size,expectedPages:e.pageCount,textClassifiedPages:classified,dispositionedPages:classified+reviewed,textClassificationComplete:classified+reviewed===e.pageCount,reviewedPages:reviewed,pageReviewComplete:reviewed===e.pageCount,claims:byId.size,mathematicalCandidates:d.claims.filter(c=>c.kind==='mathematical').length,verifiedTheorems:d.claims.filter(verified).length,verifiedConsumers:d.claims.filter(c=>c.status==='CONSUMER_VERIFIED').length,scope:'Offline consistency only; no PDF content, proof, CI, or empirical result independently verified.'}
 }
