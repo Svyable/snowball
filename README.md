@@ -17,6 +17,7 @@ prepare a change for upstream review. You do not need to know Lean to start.
 | Confirm a proof before asking for review | [Verification and landing gates](references/verification.md) |
 | Turn an explicit model or material observation into a checkable witness, certificate and negative control | [Law-to-certificate discipline](references/law-certificate.md) |
 | Test a fast runtime against a pinned exact reference and meaningful mutation | [Proof-backed releases](references/proof-backed-release.md) |
+| Turn an entire manuscript into a page-indexed proof and claim dependency ledger | [Paper-to-Lean](references/paper-to-lean.md) |
 
 ## Use with any agent
 
