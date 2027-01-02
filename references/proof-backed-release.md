@@ -54,4 +54,4 @@ node --test tools/proof-backed-release.test.mjs
 node --input-type=module -e 'import fs from "node:fs"; import {validateRelease} from "./tools/proof-backed-release.mjs"; console.log(validateRelease(JSON.parse(fs.readFileSync(process.argv[1],"utf8"))))' ./release-receipt.json
 ```
 
-The test fixture contains deliberately synthetic IDs, hashes and hypothetical CI URLs to exercise validation and rejection of malformed, stale, missing or overclaimed metadata. Never publish that fixture as a real observation. Real CI must read the relevant public job and checkout identities, and a production check must resolve the actual deployment, not just validate JSON.
+The [pending example fixture](../examples/proof-backed-release.pending.json) and test harness contain deliberately synthetic IDs, hashes and hypothetical CI URLs to exercise validation and rejection of malformed, stale, missing or overclaimed metadata. Never publish that fixture as a real observation. Real CI must read the relevant public job and checkout identities, and a production check must resolve the actual deployment, not just validate JSON.

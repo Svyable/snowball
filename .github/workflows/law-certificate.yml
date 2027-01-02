@@ -5,12 +5,18 @@ on:
     paths:
       - 'tools/law-certificate*.mjs'
       - 'examples/law-certificate.json'
+      - 'tools/proof-backed-release*.mjs'
+      - 'examples/proof-backed-release.pending.json'
+      - 'references/proof-backed-release.md'
       - '.github/workflows/law-certificate.yml'
   push:
     branches: [main]
     paths:
       - 'tools/law-certificate*.mjs'
       - 'examples/law-certificate.json'
+      - 'tools/proof-backed-release*.mjs'
+      - 'examples/proof-backed-release.pending.json'
+      - 'references/proof-backed-release.md'
       - '.github/workflows/law-certificate.yml'
 permissions:
   contents: read
@@ -36,3 +42,10 @@ jobs:
           node --check tools/law-certificate.test.mjs
           node --unhandled-rejections=strict --throw-deprecation --test tools/law-certificate.test.mjs
           node --input-type=module --unhandled-rejections=strict -e 'import fs from "node:fs"; import {validateManifest} from "./tools/law-certificate.mjs"; console.log(JSON.stringify(validateManifest(JSON.parse(fs.readFileSync("examples/law-certificate.json","utf8")))))'
+      - name: Validate proof-backed release schema and adversarial controls
+        run: |
+          set -euo pipefail
+          node --check tools/proof-backed-release.mjs
+          node --check tools/proof-backed-release.test.mjs
+          node --unhandled-rejections=strict --throw-deprecation --test tools/proof-backed-release.test.mjs
+          node --input-type=module --unhandled-rejections=strict -e 'import fs from "node:fs"; import {validateRelease} from "./tools/proof-backed-release.mjs"; const v=validateRelease(JSON.parse(fs.readFileSync("examples/proof-backed-release.pending.json","utf8"))); if(v.recordedPassedGates.length || v.recordedCaughtMutations) throw Error("Synthetic pending fixture cannot claim evidence"); console.log(JSON.stringify(v))'

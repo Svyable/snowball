@@ -1,26 +1,14 @@
 // SPDX-License-Identifier: 0BSD
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {validateRelease} from './proof-backed-release.mjs';
 // Entirely synthetic metadata. These are not observations or actual CI run IDs.
 const H='1'.repeat(40),B='2'.repeat(40),M='3'.repeat(40),D='4'.repeat(64);
 const pending=()=>({status:'pending',receipt:null});
 const receipt=(extra={})=>({head:H,url:'https://github.com/example/sample/actions/runs/1/job/2',command:'synthetic command',observedAt:'2027-01-01T00:00:00Z',scope:'Synthetic fixture only',...extra});
 const pass=(extra={})=>({status:'passed',receipt:receipt(extra)});
-function draft(){
- return {
-  schemaVersion:1,standard:'proof-backed-release',id:'synthetic-reserve-fixture',
-  source:{repo:'example/sample',head:H,toolchain:'leanprover/lean4:v4.36.0',dependencies:[],files:['Oracle.lean','Statements.lean','runtime.mjs','cases.json'].map(path=>({path,blob:B}))},
-  claim:{statement:'Synthetic reserve equals max(0,demand-supply)',assumptions:['Nonnegative integer inputs'],excluded:['Real-world demand or grid model'],units:'illustrative units',tolerance:'exact'},
-  oracle:{mode:'proved-checker',module:'Oracle',declarations:['Oracle.checker_correct'],sourcePath:'Oracle.lean',statementLockPath:'Statements.lean',command:'lake exe oracle'},
-  runtime:{paths:['runtime.mjs'],command:'node runtime.mjs',browser:true},
-  coverage:{kind:'selected',scope:'Two illustrative cases',caseCount:2,caseFile:'cases.json',seed:null},
-  cases:[{id:'shortage',input:{demand:3,supply:1},expected:'2'},{id:'surplus',input:{demand:1,supply:3},expected:'0'}],
-  gates:Object.fromEntries(['build','audit','replay','reference','comparison','nativeCI','browser','deployment'].map(n=>[n,pending()])),
-  mutations:[{id:'drop-max',path:'runtime.mjs',description:'Omit nonnegative cap',caseId:'surplus',status:'pending',receipt:null}],
-  release:null,adoption:null
- };
-}
+function draft(){return JSON.parse(readFileSync(new URL('../examples/proof-backed-release.pending.json',import.meta.url),'utf8'))}
 function observed(){
  const x=draft();
  for(const n of ['build','audit','replay','nativeCI'])x.gates[n]=pass();
