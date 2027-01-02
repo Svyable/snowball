@@ -8,6 +8,9 @@ on:
       - 'tools/proof-backed-release*.mjs'
       - 'examples/proof-backed-release.pending.json'
       - 'references/proof-backed-release.md'
+      - 'references/paper-to-lean.md'
+      - 'tools/paper-lean*.mjs'
+      - 'examples/*.paper-ledger.json'
       - '.github/workflows/law-certificate.yml'
   push:
     branches: [main]
@@ -17,6 +20,9 @@ on:
       - 'tools/proof-backed-release*.mjs'
       - 'examples/proof-backed-release.pending.json'
       - 'references/proof-backed-release.md'
+      - 'references/paper-to-lean.md'
+      - 'tools/paper-lean*.mjs'
+      - 'examples/*.paper-ledger.json'
       - '.github/workflows/law-certificate.yml'
 permissions:
   contents: read
@@ -49,3 +55,10 @@ jobs:
           node --check tools/proof-backed-release.test.mjs
           node --unhandled-rejections=strict --throw-deprecation --test tools/proof-backed-release.test.mjs
           node --input-type=module --unhandled-rejections=strict -e 'import fs from "node:fs"; import {validateRelease} from "./tools/proof-backed-release.mjs"; const v=validateRelease(JSON.parse(fs.readFileSync("examples/proof-backed-release.pending.json","utf8"))); if(v.recordedPassedGates.length || v.recordedCaughtMutations) throw Error("Synthetic pending fixture cannot claim evidence"); console.log(JSON.stringify(v))'
+      - name: Validate paper-to-Lean ledger schema and adversarial controls
+        run: |
+          set -euo pipefail
+          node --check tools/paper-lean.mjs
+          node --check tools/paper-lean.test.mjs
+          node --unhandled-rejections=strict --throw-deprecation --test tools/paper-lean.test.mjs
+          node --input-type=module -e 'import fs from "node:fs"; import {validatePaperLedger} from "./tools/paper-lean.mjs"; for (const f of fs.readdirSync("examples").filter(x=>x.endsWith(".paper-ledger.json"))) console.log(f,JSON.stringify(validatePaperLedger(JSON.parse(fs.readFileSync("examples/"+f,"utf8")))))'
