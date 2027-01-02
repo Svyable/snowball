@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: 0BSD
+name: Research UI foundation
+on:
+  pull_request:
+    paths:
+      - 'docs/research-ui/**'
+      - 'tools/research-ui*.mjs'
+      - 'references/research-ui.md'
+      - '.github/workflows/research-ui.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/research-ui/**'
+      - 'tools/research-ui*.mjs'
+      - 'references/research-ui.md'
+      - '.github/workflows/research-ui.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source and model
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node --test tools/research-ui.test.mjs
+      - name: Hosted responsive browser acceptance
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
+          node tools/research-ui-browser.mjs

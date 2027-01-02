@@ -45,6 +45,7 @@ A public skill is guidance. It is not a credential or an authorization.
 ### Reusing and sharing
 
 - [Pages acceptance standard](references/pages-acceptance.md): publish static or generated research sites with exact deployment and crawler evidence.
+- [Research UI sandbox](references/research-ui.md): a portable original instrument, evidence drawer, shareable state and license review.
 - [Visual evidence](references/visual-evidence.md): make the actual mechanism visible with readable native views, honest evidence labels, timelines and accessible motion.
 
 - [Tactic distillation](references/tactic-distillation.md): turn a discovery into a reusable card.
